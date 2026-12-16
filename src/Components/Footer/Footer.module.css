@@ -1,0 +1,175 @@
+.container {
+  width: 100%;
+  background: #050608;
+  padding: 60px 24px 30px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.05);
+}
+
+.content {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+}
+
+/* Left Section */
+.logo img {
+  width: 140px;
+}
+
+.details {
+  margin: 18px 0 24px;
+}
+
+.details p {
+  color: #8a99ad;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.socialMedia {
+  display: flex;
+  gap: 12px;
+}
+
+.socialMedia a {
+  width: 40px;
+  height: 40px;
+  background: #111217;
+  color: #8a99ad;
+  border-radius: 50%;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.25s ease;
+}
+
+.socialMedia i {
+  font-size: 15px;
+}
+
+.socialMedia a:hover {
+  background: #ea580c;
+  color: #ffffff;
+  transform: translateY(-4px);
+  border-color: #ea580c;
+  box-shadow: 0 6px 15px rgba(234, 88, 12, 0.35);
+}
+
+/* Center / Right Column */
+.shop h4,
+.right h4 {
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.shop ul,
+.right ul {
+  list-style: none;
+  padding: 0;
+}
+
+.shop li,
+.right li {
+  margin-bottom: 12px;
+}
+
+.shop a,
+.right a {
+  text-decoration: none;
+  color: #8a99ad;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.shop a:hover,
+.right a:hover {
+  color: #ea580c;
+  padding-left: 6px;
+}
+
+/* Copyright Row */
+.copyRights {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cleft {
+  color: #71717a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cright {
+  display: flex;
+  gap: 20px;
+}
+
+.cright a {
+  text-decoration: none;
+  color: #71717a;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.cright a:hover {
+  color: #ffffff;
+}
+
+/* Responsive Grid layouts */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .details p {
+    max-width: 100%;
+  }
+
+  .copyRights {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .cright {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 50px 16px 24px;
+  }
+
+  .logo img {
+    width: 130px;
+  }
+
+  .shop h4,
+  .right h4 {
+    font-size: 13px;
+  }
+
+  .socialMedia a {
+    width: 38px;
+    height: 38px;
+  }
+}

@@ -1,0 +1,270 @@
+.container {
+  background-color: #050608;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Diagonal sci-fi background light */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 50%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.hero {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 80px 24px 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    flex-direction: row;
+    padding: 100px 24px 120px;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 550px;
+}
+
+@media (min-width: 992px) {
+  .heroContent {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.heroTop {
+  display: inline-block;
+  padding: 6px 16px;
+  color: #ea580c;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(234, 88, 12, 0.08);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+}
+
+.heading h2 div {
+  color: #ea580c;
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .heading h2 {
+    font-size: 4.5rem;
+  }
+}
+
+.subheading {
+  color: #8a99ad;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 0 32px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .buttons {
+    justify-content: flex-start;
+  }
+}
+
+.explore {
+  color: #ffffff;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  border-radius: 9999px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explore:hover {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  box-shadow: 0 12px 35px rgba(234, 88, 12, 0.55);
+  transform: translateY(-3px);
+}
+
+.series {
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 14px 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.series:hover {
+  background-color: rgba(234, 88, 12, 0.12);
+  border-color: #ea580c;
+  color: #fb923c;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
+  transform: translateY(-3px);
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 32px;
+  width: 100%;
+}
+
+.brands {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .brands {
+    justify-content: flex-start;
+  }
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.numbers {
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.numberLabels {
+  color: #8a99ad;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ----------------------------------
+   HERO IMAGE CONTAINER WITH CYBER GLOWS
+   ---------------------------------- */
+.heroImage {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+.glowCircle {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  animation: pulseGlow 5s ease-in-out infinite;
+  z-index: 1;
+}
+
+.ringCircle {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(234, 88, 12, 0.15);
+  pointer-events: none;
+  animation: slowSpin 25s linear infinite;
+  z-index: 1;
+}
+
+.shoeImg {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+  z-index: 2;
+  animation: floatSneaker 6s ease-in-out infinite;
+}
+
+/* Keyframes inside module css */
+@keyframes floatSneaker {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}

@@ -1,0 +1,189 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  color: #ffffff;
+  background-color: #050608;
+}
+
+.titleSection {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .contentGrid {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.infoCard {
+  background: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.infoCard h3 {
+  font-size: 18px;
+  color: #ea580c;
+  margin-bottom: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.infoItem:last-child {
+  margin-bottom: 0;
+}
+
+.infoItem i {
+  font-size: 18px;
+  color: #ea580c;
+  margin-top: 4px;
+}
+
+.infoLabel {
+  color: #71717a;
+  font-size: 11px;
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.infoValue {
+  color: #ffffff;
+  font-size: 14.5px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.careersText {
+  color: #a1a1aa;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+.exploreBtn {
+  background: transparent;
+  border: 1.5px solid #ea580c;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.exploreBtn:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.formColumn {
+  display: flex;
+}
+
+.contactForm {
+  width: 100%;
+  background: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactForm h3 {
+  font-size: 18px;
+  color: #ea580c;
+  margin-bottom: 4px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroup label {
+  color: #a1a1aa;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.inputField,
+.textareaField {
+  background-color: #18191e;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.inputField:focus,
+.textareaField:focus {
+  border-color: #ea580c;
+  background-color: #121318;
+}
+
+.textareaField {
+  resize: vertical;
+}
+
+.submitBtn {
+  background-color: #ea580c;
+  border: none;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+.submitBtn:hover {
+  background-color: #f97316;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+  transform: translateY(-2px);
+}

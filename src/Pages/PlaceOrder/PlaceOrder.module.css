@@ -1,0 +1,322 @@
+.formContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@media (min-width: 1024px) {
+  .formContainer {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.titleArea {
+  font-size: 1.1rem;
+}
+
+.rowInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.inputField {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.875rem;
+  transition: all 0.25s ease;
+}
+
+.inputField:focus {
+  border-color: #ea580c;
+  background-color: #121318;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summaryBox {
+  background-color: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.summaryTitle {
+  font-size: 16px;
+  font-weight: 800;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summaryDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.whiteText {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin: 4px 0;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.totalPrice {
+  color: #ea580c;
+}
+
+.paymentBox {
+  background-color: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.paymentTitle {
+  font-size: 16px;
+  font-weight: 800;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.paymentOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .paymentOptions {
+    flex-direction: row;
+  }
+}
+
+.optionCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  background-color: #18191e;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex: 1;
+}
+
+.optionCard:hover:not(.disabledOption) {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.selectedOption {
+  border-color: #ea580c;
+  background-color: rgba(234, 88, 12, 0.08);
+  color: #ea580c;
+  box-shadow: 0 0 10px rgba(234, 88, 12, 0.15);
+}
+
+.disabledOption {
+  border-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(18, 19, 25, 0.3);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.outerRadio {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #71717a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selectedRadio {
+  border-color: #ea580c;
+}
+
+.innerRadio {
+  width: 6px;
+  height: 6px;
+  background-color: #ea580c;
+  border-radius: 50%;
+}
+
+.optionText {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.submitBtn {
+  width: 100%;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  color: #ffffff;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submitBtn:hover {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  box-shadow: 0 6px 22px rgba(234, 88, 12, 0.55);
+  transform: translateY(-2px);
+}
+
+.submitBtn:active {
+  transform: scale(0.98);
+}
+
+/* Credit Card Details Form */
+.cardDetailsForm {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardFormTitle {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 4px 0;
+}
+
+.cardField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardField label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardRow {
+  display: flex;
+  gap: 16px;
+}
+
+.cardInput {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #18191e;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.cardInput:focus {
+  border-color: #ea580c;
+}
+
+/* Coupon Styles in PlaceOrder */
+.discountRow {
+  display: flex;
+  justify-content: space-between;
+  color: #10b981;
+  font-weight: 700;
+}
+
+.couponBox {
+  margin-top: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px dashed rgba(16, 185, 129, 0.5);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.couponCode {
+  color: #10b981;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.couponSavings {
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}

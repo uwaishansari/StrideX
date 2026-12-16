@@ -1,0 +1,1357 @@
+/* ==========================================================================
+   STRIDEX MODERN FLAT DARK THEME - ADMIN DASHBOARD STYLES
+   ========================================================================== */
+
+/* ----------------------------------
+   ADMIN LOGIN SCREEN
+   ---------------------------------- */
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 3rem 1.5rem;
+  background-color: #050608;
+}
+
+.loginForm {
+  width: 100%;
+  max-width: 28rem;
+  background: #111217;
+  border: 1px solid #27272a;
+  border-radius: 1rem;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.loginTopGlow {
+  height: 3px;
+  background: #ea580c;
+  border-radius: 1rem 1rem 0 0;
+  margin-top: -3rem;
+  margin-left: -2.5rem;
+  margin-right: -2.5rem;
+  margin-bottom: 1rem;
+}
+
+.loginHeader {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.loginTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.loginSubtitle {
+  font-size: 0.75rem;
+  color: #71717a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.fieldWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inputRelative {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  color: #71717a;
+  font-size: 0.875rem;
+}
+
+.input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 1rem 0 2.5rem;
+  background-color: #18191e;
+  border: 1.5px solid #27272a;
+  border-radius: 0.5rem;
+  color: #ffffff;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  border-color: #ea580c;
+  background-color: #121318;
+}
+
+.submitBtn {
+  width: 100%;
+  height: 2.75rem;
+  background-color: #ea580c;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+}
+
+.submitBtn:hover {
+  background-color: #f97316;
+  box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+}
+
+.loginFooter {
+  text-align: center;
+  border-top: 1px solid #27272a;
+  padding-top: 1.5rem;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.backBtn i {
+  font-size: 0.85rem;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.backBtn:hover {
+  color: #ffffff;
+  background-color: rgba(234, 88, 12, 0.08);
+  border-color: rgba(234, 88, 12, 0.4);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.05);
+}
+
+.backBtn:hover i {
+  transform: translateX(-4px);
+}
+
+.backBtn:active {
+  transform: scale(0.97);
+}
+
+/* ----------------------------------
+   DASHBOARD MAIN CONTAINER
+   ---------------------------------- */
+.dashboardContainer {
+  display: flex;
+  min-height: 90vh;
+  background-color: #050608;
+  color: #ffffff;
+  padding: 1.5rem;
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+  .dashboardContainer {
+    flex-direction: column;
+    padding: 1rem;
+  }
+}
+
+/* ----------------------------------
+   SIDEBAR CONTROLS
+   ---------------------------------- */
+.sidebar {
+  width: 17rem;
+  background-color: #111217;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: calc(100vh - 3rem);
+  position: sticky;
+  top: 1.5rem;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: 0;
+  }
+}
+
+.sidebarLogo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #27272a;
+}
+
+.logoIcon {
+  background-color: #ea580c;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+}
+
+.logoText {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.logoAdminText {
+  background-color: rgba(234, 88, 12, 0.15);
+  color: #ea580c;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+.sidebarButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.tabBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  border: 1px solid transparent;
+}
+
+.activeTabBtn {
+  background-color: rgba(234, 88, 12, 0.1);
+  color: #ea580c;
+  border-color: rgba(234, 88, 12, 0.2);
+  font-weight: 700;
+}
+
+.inactiveTabBtn {
+  background-color: transparent;
+  color: #a1a1aa;
+}
+
+.inactiveTabBtn:hover {
+  background-color: #18191e;
+  color: #ffffff;
+}
+
+.disabledTabBtn {
+  background-color: transparent;
+  color: #52525b;
+  cursor: not-allowed;
+}
+
+.disabledTabBtn:hover {
+  color: #71717a;
+}
+
+.sidebarFooter {
+  border-top: 1px solid #27272a;
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: transparent;
+  color: #71717a;
+  border: none;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.logoutBtn:hover {
+  color: #ef4444;
+}
+
+/* ----------------------------------
+   MAIN WORKSPACE AREA
+   ---------------------------------- */
+.mainWorkspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Workspace Header Row */
+.workspaceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.workspaceMainTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.workspaceSubtitle {
+  font-size: 0.8rem;
+  color: #71717a;
+  margin: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+.serverTimeLabel {
+  font-size: 0.75rem;
+  color: #71717a;
+  background-color: #111217;
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid #27272a;
+}
+
+.serverTimeValue {
+  color: #ffffff;
+}
+
+/* Workspace panel wrapper */
+.panel {
+  background-color: #111217;
+  border: 1px solid #27272a;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  min-height: 70vh;
+}
+
+/* ----------------------------------
+   DASHBOARD TAB SPECIFIC
+   ---------------------------------- */
+.dashboardTab {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Stats Cards Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.revenueCard {
+  border-left: 4px solid #ea580c;
+}
+
+.statLabel {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #71717a;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.revenueCard .statValue {
+  color: #ea580c;
+}
+
+/* Charts Grid */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .chartsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.chartCard {
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.chartTitle {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.emptyChart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #71717a;
+  font-size: 0.8rem;
+}
+
+/* ----------------------------------
+   PROPORTIONAL BAR CHART
+   ---------------------------------- */
+.barChartContainer {
+  display: flex;
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+.barChartAxes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 9px;
+  color: #52525b;
+  text-align: right;
+  height: 11rem;
+}
+
+.axisLabel {
+  line-height: 1;
+}
+
+.barsWrapper {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 11rem;
+  padding-left: 0.5rem;
+}
+
+.barColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.barContainer {
+  width: 2rem;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.01);
+  border-radius: 4px;
+}
+
+.barFill {
+  width: 100%;
+  background-color: #ea580c;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.5s ease;
+  min-height: 2px;
+}
+
+.barFill:hover {
+  background-color: #f97316;
+  filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.5));
+}
+
+.barLabel {
+  font-size: 9px;
+  color: #71717a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* SVG Line Chart wrapper */
+.svgWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.salesSvg {
+  width: 100%;
+  height: 100%;
+  max-height: 11rem;
+  overflow: visible;
+}
+
+.chartLegend {
+  font-size: 0.7rem;
+  color: #71717a;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ----------------------------------
+   DASHBOARD ACTIVITY TABLES
+   ---------------------------------- */
+.dashboardActivityGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .dashboardActivityGrid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.activityCard {
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.activityHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.manageLink {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ea580c;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.manageLink:hover {
+  text-decoration: underline;
+}
+
+.emptyText {
+  color: #71717a;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.statusBadge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ----------------------------------
+   TABLES STYLING
+   ---------------------------------- */
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: 0.375rem;
+  border: 1px solid #27272a;
+  background-color: #111217;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.tableHead {
+  background-color: #18191e;
+  border-bottom: 1.5px solid #27272a;
+}
+
+.tableHead th {
+  padding: 0.625rem 0.875rem;
+  font-weight: 700;
+  color: #71717a;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+.tableRow {
+  border-bottom: 1px solid #27272a;
+  transition: background-color 0.2s ease;
+}
+
+.tableRow:hover {
+  background-color: #14151a;
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.tableCell {
+  padding: 0.625rem 0.875rem;
+  color: #a1a1aa;
+  vertical-align: middle;
+}
+
+.whiteMono {
+  color: #ffffff;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.whiteNormal {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ----------------------------------
+   PRODUCT CATALOG CONTAINER
+   ---------------------------------- */
+.catalogContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Add form buttons */
+.addCatalogBtn {
+  background-color: #ea580c;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.addCatalogBtn:hover {
+  background-color: #f97316;
+}
+
+.cellImage {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border-radius: 0.25rem;
+  background-color: #18191e;
+  border: 1px solid #27272a;
+}
+
+.cellName {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.removeBtn {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.removeBtn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+/* ----------------------------------
+   PRODUCT FORMS STYLING (ADD / EDIT)
+   ---------------------------------- */
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputField,
+.selectField,
+.textareaField {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background-color: #18191e;
+  border: 1.5px solid #27272a;
+  border-radius: 0.375rem;
+  color: #ffffff;
+  font-size: 0.8rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.inputField:focus,
+.selectField:focus,
+.textareaField:focus {
+  border-color: #ea580c;
+  background-color: #121318;
+}
+
+.textareaField {
+  resize: vertical;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  user-select: none;
+}
+
+.checkboxInput {
+  width: 0.875rem;
+  height: 0.875rem;
+  accent-color: #ea580c;
+  cursor: pointer;
+}
+
+.smallInput {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.25rem;
+  color: #ffffff;
+  font-size: 0.8rem;
+  outline: none;
+  margin-top: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.smallInput:focus {
+  border-color: #ea580c;
+}
+
+.sizesContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sizeButton {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.selectedSize {
+  background-color: #ea580c;
+  color: #ffffff;
+  border: 1.5px solid #ea580c;
+}
+
+.unselectedSize {
+  background-color: #18191e;
+  color: #a1a1aa;
+  border: 1.5px solid #27272a;
+}
+
+.unselectedSize:hover {
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+/* ----------------------------------
+   MANAGE ORDERS TAB STYLING
+   ---------------------------------- */
+.ordersContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.orderCard {
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid #27272a;
+  padding-bottom: 0.75rem;
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.ordersGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ordersGrid {
+    grid-template-columns: 1.25fr 1fr 1fr;
+  }
+}
+
+.customerSection,
+.itemsSection,
+.valueSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.customerTitle,
+.itemsTitle,
+.valueTitle {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #71717a;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.customerName {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.customerSubtext {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  margin: 0.125rem 0;
+}
+
+.customerAddress {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #27272a;
+  line-height: 1.4;
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.itemRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.itemName {
+  color: #a1a1aa;
+  font-weight: 500;
+}
+
+.itemMeta {
+  color: #71717a;
+  font-family: monospace;
+}
+
+.valueHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.valuePrice {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ea580c;
+  margin: 0.125rem 0;
+}
+
+.valueMethod {
+  font-size: 0.7rem;
+  color: #71717a;
+  font-weight: 500;
+}
+
+.statusSelectWrapper {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.statusSelectLabel {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.statusSelect {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #111217;
+  border: 1.5px solid #27272a;
+  border-radius: 0.25rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.statusSelect:focus {
+  border-color: #ea580c;
+}
+
+/* ----------------------------------
+   CATEGORIES CRUD STYLING
+   ---------------------------------- */
+.categoriesCrudContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .categoriesGrid {
+    grid-template-columns: 1.2fr 2fr;
+  }
+}
+
+.categoryFormCard,
+.categoryTableCard {
+  background-color: #18191e;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+/* ----------------------------------
+   COUPON CRUD BUTTONS & BADGES
+   ---------------------------------- */
+.couponAddBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+}
+
+.couponAddBtn:hover {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.5);
+}
+
+.couponAddBtn:active {
+  transform: translateY(0);
+}
+
+.couponAddBtn i {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.couponAddBtn:hover i {
+  transform: scale(1.15);
+}
+
+/* Coupon Status Toggle Button */
+.couponStatusBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.couponStatusBtn:hover {
+  transform: translateY(-1px);
+}
+
+.couponStatusBtn:active {
+  transform: scale(0.96);
+}
+
+.couponStatusActive {
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.couponStatusActive:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+
+.couponStatusInactive {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+.couponStatusInactive:hover {
+  background-color: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+}
+
+.statusIndicatorDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.couponStatusActive .statusIndicatorDot {
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.couponStatusInactive .statusIndicatorDot {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+/* Coupon Table Action Buttons */
+.couponActionsWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.couponEditBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.couponEditBtn i {
+  font-size: 0.72rem;
+  color: #a1a1aa;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.couponEditBtn:hover {
+  color: #fb923c;
+  background-color: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.45);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+}
+
+.couponEditBtn:hover i {
+  color: #fb923c;
+  transform: scale(1.1);
+}
+
+.couponEditBtn:active {
+  transform: scale(0.96);
+}
+
+.couponDeleteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f87171;
+  background-color: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 0.45rem;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.couponDeleteBtn i {
+  font-size: 0.72rem;
+  color: #f87171;
+  transition: transform 0.2s ease;
+}
+
+.couponDeleteBtn:hover {
+  color: #ffffff;
+  background-color: #ef4444;
+  border-color: #ef4444;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+.couponDeleteBtn:hover i {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.couponDeleteBtn:active {
+  transform: scale(0.96);
+}
+
+/* Fallback editBtn */
+.editBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.editBtn:hover {
+  color: #fb923c;
+  background-color: rgba(234, 88, 12, 0.12);
+  border-color: rgba(234, 88, 12, 0.45);
+}
+
+/* Coupon Form Buttons */
+.couponFormSubmitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+  height: 2.75rem;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+}
+
+.couponFormSubmitBtn:hover {
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.45);
+}
+
+.couponFormSubmitBtn:active {
+  transform: scale(0.98);
+}
+
+.couponFormCancelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+  height: 2.75rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid #27272a;
+  border-radius: 0.5rem;
+  color: #a1a1aa;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.couponFormCancelBtn:hover {
+  border-color: #52525b;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.couponFormCancelBtn:active {
+  transform: scale(0.98);
+}

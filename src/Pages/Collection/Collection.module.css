@@ -1,0 +1,320 @@
+.container {
+  background: #050608;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.content {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px 16px 80px;
+  }
+}
+
+/* =========================
+        FILTER CARD
+========================= */
+.filter {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  z-index: 10;
+  background-color: #111217;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.filter:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+          HEADER
+========================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header h3 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.header button {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.header button:hover {
+  color: #f87171;
+}
+
+/* =========================
+       FILTER SECTION
+========================= */
+.filterSec {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.search,
+.gender,
+.category {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+  border: none;
+  padding-bottom: 0;
+}
+
+.search h4,
+.gender h4,
+.category h4,
+.brand h4 {
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  display: block;
+}
+
+/* =========================
+        SEARCH BOX
+========================= */
+.search input {
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  width: 100%;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.25s ease;
+  background-color: #18191e;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+}
+
+.search input:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.search input::placeholder {
+  color: #71717a;
+}
+
+.search input:focus {
+  border-color: #ea580c;
+  background-color: #121318;
+}
+
+/* =========================
+       CHECKBOXES
+========================= */
+.gender label,
+.category label,
+.brand label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  color: #a1a1aa;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.gender label:hover,
+.category label:hover,
+.brand label:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.gender input,
+.category input,
+.brand input {
+  width: 15px;
+  height: 15px;
+  accent-color: #ea580c;
+  cursor: pointer;
+}
+
+/* When checkbox checked */
+.gender label:has(input:checked),
+.category label:has(input:checked),
+.brand label:has(input:checked) {
+  color: #ea580c;
+  background: rgba(234, 88, 12, 0.08);
+}
+
+.moreBtn {
+  background: none;
+  border: none;
+  color: #ea580c;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-top: 4px;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.moreBtn:hover {
+  color: #ffffff;
+}
+
+/* =========================
+      PRODUCTS AREA
+========================= */
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-height: 600px;
+}
+
+.productContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Product Grid */
+.allProducts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.allProducts > * {
+  animation: fadeUp 0.5s ease;
+}
+
+/* Empty State */
+.noProducts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 350px;
+  background: #111217;
+  border: 1.5px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #71717a;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  width: 100%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.productGrid {
+  width: 100%;
+}
+
+.sortSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sortSection label {
+  font-size: 12px;
+  color: #71717a;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.sortSelect {
+  background-color: #111217;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 8px 32px 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 150px;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+}
+
+.sortSelect:hover {
+  border-color: #ea580c;
+  background-color: #18191e;
+}
+
+.sortSelect:focus {
+  border-color: #ea580c;
+}
+
+.sortSelect option {
+  background-color: #111217;
+  color: #ffffff;
+}
+
+.filter::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 20px;
+}

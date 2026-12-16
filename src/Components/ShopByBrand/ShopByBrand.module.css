@@ -1,0 +1,146 @@
+.container {
+  background-color: #050608;
+  color: white;
+  display: flex;
+}
+
+.shopByBrand {
+  margin: 0px auto;
+  max-width: 1200px;
+  width: 100%;
+  padding: 10px 24px 100px;
+  /* width: ; */
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  gap: 40px;
+  border-bottom: 1px solid #ffffff0a;
+}
+
+/* .content{
+  margin: 0px 0px 100px;
+  padding: 20px 0px;
+  width: 550px;
+
+} */
+
+.heading {
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  font-weight: 900;
+  display: inline-block;
+  position: relative;
+  border-bottom: 5px solid red;
+}
+
+.brands {
+  display: flex;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  display: grid;
+  text-transform: uppercase;
+}
+
+.brand {
+  border-radius: 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  width: 270px;
+  height: 140px;
+  padding: 40px 24px;
+
+  background: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: white;
+  font-family: inherit;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.brand:hover {
+  transform: translateY(-15px) scale(1.06);
+  border-color: rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.brand:active {
+  transform: translateY(-8px) scale(1.03);
+}
+
+button h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 0 0 10px;
+  color: white;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.brand:hover .logo {
+  transform: scale(1.15);
+}
+
+button p {
+  color: #6d7683;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nike:hover {
+  border-color: rgba(255, 59, 59, 0.7);
+  box-shadow:
+    0 12px 28px rgba(255, 59, 59, 0.22),
+    0 0 18px rgba(255, 59, 59, 0.16);
+}
+
+
+.adidas:hover {
+  border-color: rgba(0, 229, 255, 0.7);
+  box-shadow:
+    0 12px 28px rgba(0, 229, 255, 0.22),
+    0 0 18px rgba(0, 229, 255, 0.16);
+}
+
+.jordan:hover {
+  border-color: rgba(50, 255, 126, 0.7);
+  box-shadow:
+    0 12px 28px rgba(50, 255, 126, 0.22),
+    0 0 18px rgba(50, 255, 126, 0.16);
+}
+
+.puma:hover {
+  border-color: rgba(255, 214, 10, 0.7);
+  box-shadow:
+    0 12px 28px rgba(255, 214, 10, 0.22),
+    0 0 18px rgba(255, 214, 10, 0.16);
+}

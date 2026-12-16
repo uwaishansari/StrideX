@@ -1,0 +1,49 @@
+.container {
+  background: #050608;
+  width: 100%;
+  /* border-top: 1px solid #ffffff0a; */
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 24px 100px;
+  border-top: 1px solid #ffffff0a;
+  border-bottom: 1px solid #ffffff0a;
+  
+}
+
+/* Heading */
+.heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* .heading h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    } */
+
+.description {
+  /* max-width: 700px; */
+  margin: 18px auto 0;
+  color: #9ca3af;
+  font-size: 20px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+/* Products Grid */
+.card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+
+.highlight {
+  color: #ea580c;
+  font-weight: 700;
+}
