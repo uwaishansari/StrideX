@@ -7,8 +7,6 @@ services:
     buildCommand: npm install
     startCommand: npm start
     envVars:
-      - key: PORT
-        value: 5001
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
@@ -30,4 +28,7 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_BACKEND_URL
-        sync: false
+        fromService:
+          type: web
+          name: stridex-backend
+          envVarKey: RENDER_EXTERNAL_URL
