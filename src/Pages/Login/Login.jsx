@@ -7,7 +7,17 @@ import styles from "./Login.module.css";
 
 const Login = () => {
   const [currentState, setCurrentState] = useState("Login");
-  const { token, setToken, setAdminToken, setUserName, setUserEmail, setWishlist, loadWishlistForEmail, backendUrl, getUserCart } = useContext(ShopContext);
+  const {
+    token,
+    setToken,
+    setAdminToken,
+    setUserName,
+    setUserEmail,
+    setWishlist,
+    loadWishlistForEmail,
+    backendUrl,
+    getUserCart,
+  } = useContext(ShopContext);
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -27,6 +37,21 @@ const Login = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
 
+  const isSignUp = currentState === "Sign Up";
+
+  const getPasswordStrength = (pwd) => {
+    if (!pwd) return { score: 0, label: "", cls: "" };
+    let score = 0;
+    if (pwd.length >= 8) score += 1;
+    if (/[A-Z]/.test(pwd) && /[0-9]/.test(pwd)) score += 1;
+    if (/[^A-Za-z0-9]/.test(pwd) || pwd.length >= 12) score += 1;
+    if (score <= 1) return { score: 1, label: "Weak", cls: styles.strengthWeak };
+    if (score === 2) return { score: 2, label: "Medium", cls: styles.strengthMedium };
+    return { score: 3, label: "Strong", cls: styles.strengthStrong };
+  };
+
+  const strength = getPasswordStrength(password);
+
   const fetchWithTimeout = async (url, options, timeoutMs = 25000) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -42,7 +67,7 @@ const Login = () => {
     if (isSubmitting) return;
     setIsSubmitting(true);
     try {
-      if (currentState === "Sign Up") {
+      if (isSignUp) {
         if (name.trim().length < 2) {
           toast.error("Name must be at least 2 characters!");
           return;
@@ -150,208 +175,322 @@ const Login = () => {
 
   return (
     <div className={styles.container}>
-      {/* Decorative Radial Background Lights */}
-      <div className={styles.bgLight}></div>
+      {/* Animated Ambient Stage */}
+      <div className={styles.bgGrid} aria-hidden="true"></div>
+      <div className={styles.orbPrimary} aria-hidden="true"></div>
+      <div className={styles.orbSecondary} aria-hidden="true"></div>
+      <div className={styles.sparks} aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
 
-      {/* Main Glassmorphic Card */}
-      <div className={styles.card}>
-        {/* Sleek top glowing border bar */}
-        <div className={styles.topGlow}></div>
+      {/* Split Glass Showcase Card */}
+      <div className={styles.authShell}>
+        <div className={styles.topBeam} aria-hidden="true"></div>
 
-        <form onSubmit={onSubmitHandler} className={styles.form}>
-          {/* Header Branding */}
-          <div className={styles.header}>
+        {/* Left Animated Brand Showcase */}
+        <div className={styles.showcasePanel}>
+          <div className={styles.showcaseTop}>
+            <span className={styles.accessBadge}>
+              <span className={styles.liveDot}></span>
+              {isSignUp ? "MEMBERSHIP OPEN" : "EXCLUSIVE ACCESS"}
+            </span>
+          </div>
+
+          <div className={styles.sneakerStage}>
+            <div className={styles.haloGlow}></div>
+            <div className={styles.orbitRingOuter}></div>
+            <div className={styles.orbitRingInner}></div>
             <img
-              src={assets.logo}
-              alt="StrideX"
-              className={styles.logo}
-              onClick={() => navigate("/")}
+              src={assets.shoe2_2}
+              alt="StrideX Featured Sneaker"
+              className={styles.showcaseShoe}
             />
-            <div className={styles.titleArea}>
-              <h2 className={styles.title}>
-                {currentState === "Login" ? "Sign In" : "Create Account"}
-              </h2>
-              <p className={styles.subtitle}>
-                {currentState === "Login" ? "Premium Access" : "Join StrideX and step into premium footwear luxury"}
-              </p>
+          </div>
+
+          <div key={`copy-${currentState}`} className={styles.showcaseCopy}>
+            <h1 className={styles.showcaseHeading}>
+              {isSignUp ? (
+                <>
+                  JOIN THE <span>MOVEMENT</span>
+                </>
+              ) : (
+                <>
+                  STEP INTO THE <span>FUTURE</span>
+                </>
+              )}
+            </h1>
+            <p className={styles.showcaseDesc}>
+              {isSignUp
+                ? "Unlock member drops, instant order tracking, wishlist sync, and exclusive launch pricing."
+                : "Sign in to access your orders, saved wishlist, faster checkout, and curated sneaker drops."}
+            </p>
+
+            <div className={styles.trustRow}>
+              <div className={styles.trustStat}>
+                <strong>20+</strong>
+                <span>Brands</span>
+              </div>
+              <div className={styles.trustDivider}></div>
+              <div className={styles.trustStat}>
+                <strong>98%</strong>
+                <span>Rated</span>
+              </div>
+              <div className={styles.trustDivider}></div>
+              <div className={styles.trustStat}>
+                <strong>24H</strong>
+                <span>Express</span>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Form Fields */}
-          <div className={styles.fields}>
-            {currentState === "Sign Up" ? (
-              <>
-                <div className={styles.fieldGroup}>
-                  <input
-                    onChange={(e) => setName(e.target.value)}
-                    value={name}
-                    type="text"
-                    className={styles.input}
-                    placeholder="Full Name"
-                    required
-                  />
-                </div>
+        {/* Right Animated Auth Form */}
+        <div className={styles.card}>
+          <form onSubmit={onSubmitHandler} className={styles.form}>
+            {/* Header Branding */}
+            <div className={styles.header}>
+              <img
+                src={assets.logo}
+                alt="StrideX"
+                className={styles.logo}
+                onClick={() => navigate("/")}
+              />
+              <div key={`title-${currentState}`} className={styles.titleArea}>
+                <h2 className={styles.title}>
+                  {isSignUp ? "Create Account" : "Welcome Back"}
+                </h2>
+                <p className={styles.subtitle}>
+                  {isSignUp
+                    ? "Step into premium footwear luxury"
+                    : "Sign in to your StrideX account"}
+                </p>
+              </div>
+            </div>
 
-                <div className={styles.fieldGroup}>
-                  <input
-                    onChange={(e) => setEmail(e.target.value)}
-                    value={email}
-                    type="email"
-                    className={styles.input}
-                    placeholder="Email Address"
-                    required
-                  />
-                </div>
+            {/* Animated Sliding Tab Switcher */}
+            <div className={styles.modeSwitcher} role="tablist" aria-label="Authentication mode">
+              <div
+                className={`${styles.modeSlider} ${isSignUp ? styles.modeSliderRight : ""}`}
+                aria-hidden="true"
+              ></div>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isSignUp}
+                onClick={() => setCurrentState("Login")}
+                className={`${styles.modeBtn} ${!isSignUp ? styles.modeBtnActive : ""}`}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isSignUp}
+                onClick={() => setCurrentState("Sign Up")}
+                className={`${styles.modeBtn} ${isSignUp ? styles.modeBtnActive : ""}`}
+              >
+                Register
+              </button>
+            </div>
 
-                <div className={styles.fieldGroup}>
-                  <input
-                    onChange={(e) => setPhone(e.target.value)}
-                    value={phone}
-                    type="tel"
-                    className={styles.input}
-                    placeholder="Phone Number"
-                    required
-                  />
-                </div>
+            {/* Form Fields with Staggered Entrance */}
+            <div key={`fields-${currentState}`} className={styles.fields}>
+              {isSignUp ? (
+                <>
+                  <div className={`${styles.fieldGroup} ${styles.stagger1}`}>
+                    <label className={styles.label}>Full Name</label>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-regular fa-user ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setName(e.target.value)}
+                        value={name}
+                        type="text"
+                        className={styles.input}
+                        placeholder="Your full name"
+                        required
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.fieldGroup} style={{ position: "relative" }}>
-                  <input
-                    onChange={(e) => setPassword(e.target.value)}
-                    value={password}
-                    type={showPassword ? "text" : "password"}
-                    className={styles.input}
-                    placeholder="Password (min 8 chars)"
-                    minLength={8}
-                    required
-                  />
-                  <span 
-                    onClick={() => setShowPassword(!showPassword)}
-                    style={{
-                      position: "absolute",
-                      right: "15px",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      cursor: "pointer",
-                      color: "#a1a1aa",
-                      zIndex: 10
-                    }}
-                  >
-                    <i className={showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-                  </span>
-                </div>
+                  <div className={`${styles.fieldGroup} ${styles.stagger2}`}>
+                    <label className={styles.label}>Email Address</label>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setEmail(e.target.value)}
+                        value={email}
+                        type="email"
+                        className={styles.input}
+                        placeholder="name@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
 
-                <div className={styles.fieldGroup} style={{ position: "relative" }}>
-                  <input
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    value={confirmPassword}
-                    type={showConfirmPassword ? "text" : "password"}
-                    className={styles.input}
-                    placeholder="Confirm Password"
-                    minLength={8}
-                    required
-                  />
-                  <span 
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    style={{
-                      position: "absolute",
-                      right: "15px",
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      cursor: "pointer",
-                      color: "#a1a1aa",
-                      zIndex: 10
-                    }}
-                  >
-                    <i className={showConfirmPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-                  </span>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className={styles.fieldGroup}>
-                  <label className={styles.label}>Email Address</label>
-                  <input
-                    onChange={(e) => setEmail(e.target.value)}
-                    value={email}
-                    type="email"
-                    className={styles.input}
-                    placeholder="name@example.com"
-                    required
-                  />
-                </div>
+                  <div className={`${styles.fieldGroup} ${styles.stagger3}`}>
+                    <label className={styles.label}>Phone Number</label>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-solid fa-phone ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setPhone(e.target.value)}
+                        value={phone}
+                        type="tel"
+                        className={styles.input}
+                        placeholder="10-digit mobile number"
+                        required
+                      />
+                    </div>
+                  </div>
 
-                 <div className={styles.fieldGroup}>
-                  <div className={styles.passRow}>
+                  <div className={`${styles.fieldGroup} ${styles.stagger4}`}>
                     <label className={styles.label}>Password</label>
-                    <span onClick={() => {}} className={styles.forgot}>
-                      Forgot password?
-                    </span>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setPassword(e.target.value)}
+                        value={password}
+                        type={showPassword ? "text" : "password"}
+                        className={`${styles.input} ${styles.inputWithEye}`}
+                        placeholder="Min 8 characters"
+                        minLength={8}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className={styles.eyeBtn}
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                      >
+                        <i className={showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                      </button>
+                    </div>
+                    {password && (
+                      <div className={styles.strengthRow}>
+                        <div className={styles.strengthTrack}>
+                          <div
+                            className={`${styles.strengthFill} ${strength.cls}`}
+                            style={{ width: `${(strength.score / 3) * 100}%` }}
+                          ></div>
+                        </div>
+                        <span className={styles.strengthLabel}>{strength.label}</span>
+                      </div>
+                    )}
                   </div>
-                  <div style={{ position: "relative" }}>
-                    <input
-                      onChange={(e) => setPassword(e.target.value)}
-                      value={password}
-                      type={showLoginPassword ? "text" : "password"}
-                      className={styles.input}
-                      placeholder="Enter password"
-                      required
-                    />
-                    <span 
-                      onClick={() => setShowLoginPassword(!showLoginPassword)}
-                      style={{
-                        position: "absolute",
-                        right: "15px",
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        cursor: "pointer",
-                        color: "#a1a1aa",
-                        zIndex: 10
-                      }}
-                    >
-                      <i className={showLoginPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
-                    </span>
+
+                  <div className={`${styles.fieldGroup} ${styles.stagger5}`}>
+                    <label className={styles.label}>Confirm Password</label>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-solid fa-shield-halved ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        value={confirmPassword}
+                        type={showConfirmPassword ? "text" : "password"}
+                        className={`${styles.input} ${styles.inputWithEye}`}
+                        placeholder="Re-enter password"
+                        minLength={8}
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        className={styles.eyeBtn}
+                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                      >
+                        <i className={showConfirmPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </>
-            )}
-          </div>
+                </>
+              ) : (
+                <>
+                  <div className={`${styles.fieldGroup} ${styles.stagger1}`}>
+                    <label className={styles.label}>Email Address</label>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setEmail(e.target.value)}
+                        value={email}
+                        type="email"
+                        className={styles.input}
+                        placeholder="name@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
 
-          {/* Submit Button */}
-          <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-            {isSubmitting
-              ? currentState === "Login"
-                ? "SIGNING IN..."
-                : "CREATING ACCOUNT..."
-              : currentState === "Login"
-                ? "SIGN IN"
-                : "Register"}
-          </button>
+                  <div className={`${styles.fieldGroup} ${styles.stagger2}`}>
+                    <div className={styles.passRow}>
+                      <label className={styles.label}>Password</label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toast.info("Contact support@stridex.com to reset your password.")
+                        }
+                        className={styles.forgot}
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                    <div className={styles.inputWrap}>
+                      <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
+                      <input
+                        onChange={(e) => setPassword(e.target.value)}
+                        value={password}
+                        type={showLoginPassword ? "text" : "password"}
+                        className={`${styles.input} ${styles.inputWithEye}`}
+                        placeholder="Enter password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowLoginPassword(!showLoginPassword)}
+                        className={styles.eyeBtn}
+                        aria-label={showLoginPassword ? "Hide password" : "Show password"}
+                      >
+                        <i className={showLoginPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
 
-          {/* Toggle Screen Links */}
-          <div className={styles.toggleArea}>
-            {currentState === "Login" ? (
+            {/* Animated Submit Button */}
+            <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
+              <span className={styles.btnSheen} aria-hidden="true"></span>
+              {isSubmitting ? (
+                <>
+                  <i className={`fa-solid fa-circle-notch ${styles.spinner}`}></i>
+                  {isSignUp ? "CREATING ACCOUNT..." : "SIGNING IN..."}
+                </>
+              ) : (
+                <>
+                  <span>{isSignUp ? "CREATE ACCOUNT" : "SIGN IN"}</span>
+                  <i className="fa-solid fa-arrow-right"></i>
+                </>
+              )}
+            </button>
+
+            {/* Footer Switch Link */}
+            <div className={styles.toggleArea}>
               <p className={styles.toggleText}>
-                New to StrideX?{" "}
-                <span
-                  onClick={() => setCurrentState("Sign Up")}
+                {isSignUp ? "Already have an account?" : "New to StrideX?"}
+                <button
+                  type="button"
+                  onClick={() => setCurrentState(isSignUp ? "Login" : "Sign Up")}
                   className={styles.toggleLink}
                 >
-                  Create an account
-                </span>
+                  {isSignUp ? "Sign In Now" : "Create an Account"}
+                </button>
               </p>
-            ) : (
-              <p className={styles.toggleText}>
-                Already have an account?{" "}
-                <span
-                  onClick={() => setCurrentState("Login")}
-                  className={styles.toggleLink}
-                >
-                  Login Now
-                </span>
-              </p>
-            )}
-          </div>
-        </form>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
