@@ -2011,9 +2011,13 @@ const AdminDashboard = () => {
                 /* Catalog Table */
                 <div className={styles.listContainer}>
                   <div className={styles.sectionHeaderRow}>
-                    <h2 className={styles.workspaceTitle} style={{ margin: 0 }}>
-                      Product Catalog
-                    </h2>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-box"></i>
+                      </div>
+                      <h2 className={styles.unifiedHeading}>Inventory List</h2>
+                      <span className={styles.countBadge}>{productList.length} Products</span>
+                    </div>
                     <button 
                       onClick={() => { setShowAddForm(true); setEditingProduct(null); }} 
                       className={styles.couponAddBtn}
@@ -2051,11 +2055,20 @@ const AdminDashboard = () => {
                               <td className={`${styles.tableCell} ${styles.cellName}`}>
                                 {product.name}
                               </td>
-                              <td className={styles.tableCell}>{product.brand}</td>
-                              <td className={styles.tableCell}>{product.category}</td>
-                              <td className={styles.tableCell} style={{ color: product.stock < 5 ? "#ef4444" : "#a3a3a3", fontWeight: "700" }}>{product.stock}</td>
-                              <td className={`${styles.tableCell} ${styles.whiteNormal}`}>
-                                ₹{product.price}
+                              <td className={styles.tableCell}>
+                                <span className={styles.brandChip}>{product.brand}</span>
+                              </td>
+                              <td className={styles.tableCell}>
+                                <span className={styles.categoryChip}>{product.category}</span>
+                              </td>
+                              <td className={styles.tableCell}>
+                                <span className={`${styles.stockPill} ${product.stock < 5 ? styles.stockLow : styles.stockOk}`}>
+                                  <span className={styles.badgeDot} style={{ backgroundColor: product.stock < 5 ? "#ef4444" : "#10b981" }}></span>
+                                  {product.stock}
+                                </span>
+                              </td>
+                              <td className={styles.tableCell}>
+                                <span className={styles.priceValue}>₹{Number(product.price).toLocaleString("en-IN")}</span>
                               </td>
                               <td className={styles.tableCell} style={{ textAlign: "right" }}>
                                 <div className={styles.couponActionsWrap}>
@@ -2159,11 +2172,15 @@ const AdminDashboard = () => {
                 </div>
               ) : (
                 /* Categories List Table */
-                <div className={styles.categoryTableCard}>
+                <div className={styles.plainSectionWrap}>
                   <div className={styles.sectionHeaderRow}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0 }}>
-                      Available Categories ({categoriesList.length})
-                    </h3>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-tags"></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>Available Categories</h3>
+                      <span className={styles.countBadge}>{categoriesList.length} Total</span>
+                    </div>
                     <button 
                       onClick={() => { setShowCategoryForm(true); setEditingCategory(null); }} 
                       className={styles.couponAddBtn}
@@ -2304,11 +2321,15 @@ const AdminDashboard = () => {
                 </div>
               ) : (
                 /* Brands List Table */
-                <div className={styles.categoryTableCard}>
+                <div className={styles.plainSectionWrap}>
                   <div className={styles.sectionHeaderRow}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0 }}>
-                      Available Brands ({brandsList.length})
-                    </h3>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-copyright"></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>Available Brands</h3>
+                      <span className={styles.countBadge}>{brandsList.length} Total</span>
+                    </div>
                     <button 
                       onClick={() => { setShowBrandForm(true); setEditingBrand(null); }} 
                       className={styles.couponAddBtn}
@@ -2523,11 +2544,15 @@ const AdminDashboard = () => {
                 </div>
               ) : (
                 /* Coupons List Table */
-                <div className={styles.categoryTableCard}>
+                <div className={styles.plainSectionWrap}>
                   <div className={styles.sectionHeaderRow}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0 }}>
-                      Available Promo Coupons ({couponsList.length})
-                    </h3>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-ticket"></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>Promo Coupons</h3>
+                      <span className={styles.countBadge}>{couponsList.length} Total</span>
+                    </div>
                     <button 
                       onClick={() => { setShowCouponForm(true); setEditingCoupon(null); }} 
                       className={styles.couponAddBtn}
@@ -2620,7 +2645,16 @@ const AdminDashboard = () => {
 
           {/* USER ACCOUNTS */}
           {activeTab === "users" && (
-            <div className={styles.usersContainer}>
+            <div className={styles.plainSectionWrap}>
+              <div className={styles.sectionHeaderRow}>
+                <div className={styles.unifiedTitleGroup}>
+                  <div className={`${styles.miniIconBadge} ${styles.iconViolet}`}>
+                    <i className="fa-solid fa-users"></i>
+                  </div>
+                  <h3 className={styles.unifiedHeading}>Registered Users</h3>
+                  <span className={styles.countBadge}>{usersList.length} Users</span>
+                </div>
+              </div>
               {usersList.length === 0 ? (
                 <p className={styles.emptyText}>No registered users found</p>
               ) : (
@@ -2904,7 +2938,17 @@ const AdminDashboard = () => {
                 </div>
               ) : (
                 /* Order List Table */
-                <div className={styles.tableWrapper}>
+                <div className={styles.plainSectionWrap}>
+                  <div className={styles.sectionHeaderRow}>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconAmber}`}>
+                        <i className="fa-solid fa-truck-fast"></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>All Orders</h3>
+                      <span className={styles.countBadge}>{orderList.length} Orders</span>
+                    </div>
+                  </div>
+                  <div className={styles.tableWrapper}>
                   <table className={styles.table}>
                     <thead className={styles.tableHead}>
                       <tr>
@@ -3007,22 +3051,28 @@ const AdminDashboard = () => {
                     </tbody>
                   </table>
                 </div>
+                </div>
               )}
             </div>
           )}
 
           {/* SUBSCRIBERS LIST */}
           {activeTab === "subscribers" && (
-            <div className={styles.usersContainer}>
-              <h2 className={styles.workspaceMainTitle}>Newsletter Subscribers</h2>
-              <p className={styles.workspaceSubtitle} style={{ marginBottom: "1.5rem" }}>
-                Manage email marketing recipients.
-              </p>
+            <div className={styles.plainSectionWrap}>
+              <div className={styles.sectionHeaderRow}>
+                <div className={styles.unifiedTitleGroup}>
+                  <div className={`${styles.miniIconBadge} ${styles.iconBlue}`}>
+                    <i className="fa-solid fa-envelope-open-text"></i>
+                  </div>
+                  <h3 className={styles.unifiedHeading}>Newsletter Subscribers</h3>
+                  <span className={styles.countBadge}>{subscribersList.length} Subscribers</span>
+                </div>
+              </div>
 
               {subscribersList.length === 0 ? (
                 <p className={styles.emptyText}>No subscribers found</p>
               ) : (
-                <div className={styles.tableWrapper} style={{ maxWidth: "800px" }}>
+                <div className={styles.tableWrapper}>
                   <table className={styles.table}>
                     <thead className={styles.tableHead}>
                       <tr>
@@ -3107,10 +3157,15 @@ const AdminDashboard = () => {
 
             return (
               <div className={styles.dashboardTab}>
-                <h2 className={styles.workspaceMainTitle}>Sales Analytics & Reports</h2>
-                <p className={styles.workspaceSubtitle} style={{ marginBottom: "1.5rem" }}>
-                  Review business performance metrics and ledger history.
-                </p>
+                <div className={styles.sectionHeaderRow} style={{ marginBottom: 0 }}>
+                  <div className={styles.unifiedTitleGroup}>
+                    <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                      <i className="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 className={styles.unifiedHeading}>Performance Summary</h3>
+                    <span className={styles.countBadge}>{paidOrders.length} Paid</span>
+                  </div>
+                </div>
 
                 {/* Top Stats Cards */}
                 <div className={styles.reportsStatsGrid}>
@@ -3253,11 +3308,16 @@ const AdminDashboard = () => {
 
           {/* REVIEWS MANAGER */}
           {activeTab === "reviews" && (
-            <div className={styles.usersContainer}>
-              <h2 className={styles.workspaceMainTitle}>Reviews Manager</h2>
-              <p className={styles.workspaceSubtitle} style={{ marginBottom: "1.5rem" }}>
-                Monitor and approve product ratings and feedback.
-              </p>
+            <div className={styles.plainSectionWrap}>
+              <div className={styles.sectionHeaderRow}>
+                <div className={styles.unifiedTitleGroup}>
+                  <div className={`${styles.miniIconBadge} ${styles.iconEmerald}`}>
+                    <i className="fa-solid fa-comments"></i>
+                  </div>
+                  <h3 className={styles.unifiedHeading}>Product Reviews</h3>
+                  <span className={styles.countBadge}>{reviewsList.length} Reviews</span>
+                </div>
+              </div>
 
               {reviewsList.length === 0 ? (
                 <p className={styles.emptyText}>No product reviews found</p>
