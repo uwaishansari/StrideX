@@ -1,11 +1,18 @@
 .formContainer {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: 28px 16px 60px;
   color: #ffffff;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 30px;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .formContainer {
+    padding: 40px 24px 80px;
+    gap: 30px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -26,8 +33,15 @@
 
 .rowInputs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 520px) {
+  .rowInputs {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
 }
 
 .inputField {
@@ -57,11 +71,17 @@
   background-color: #111217;
   border: 1.5px solid rgba(255, 255, 255, 0.05);
   border-radius: 20px;
-  padding: 24px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .summaryBox {
+    padding: 24px;
+  }
 }
 
 .summaryTitle {
@@ -116,11 +136,17 @@
   background-color: #111217;
   border: 1.5px solid rgba(255, 255, 255, 0.05);
   border-radius: 20px;
-  padding: 24px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .paymentBox {
+    padding: 24px;
+  }
 }
 
 .paymentTitle {
@@ -268,7 +294,15 @@
 
 .cardRow {
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 420px) {
+  .cardRow {
+    flex-direction: row;
+    gap: 16px;
+  }
 }
 
 .cardInput {
@@ -302,6 +336,8 @@
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
 }

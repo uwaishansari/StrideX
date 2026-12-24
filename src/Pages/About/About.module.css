@@ -1,9 +1,15 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 60px 24px;
+  padding: 40px 16px 60px;
   color: #ffffff;
   background-color: #050608;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 60px 24px;
+  }
 }
 
 .titleSection {
@@ -15,9 +21,16 @@
   background: #111217;
   border: 1.5px solid rgba(255, 255, 255, 0.05);
   border-radius: 20px;
-  padding: 40px;
-  margin-bottom: 60px;
+  padding: 24px 18px;
+  margin-bottom: 44px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .storySection {
+    padding: 40px;
+    margin-bottom: 60px;
+  }
 }
 
 .storyContent h2 {

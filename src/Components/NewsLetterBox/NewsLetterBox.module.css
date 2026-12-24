@@ -34,7 +34,7 @@
     font-size: larger;
 }
 
-p span{
+.content p span{
     color: #ff3000;
 }
 
@@ -53,8 +53,10 @@ p span{
 }
 
 .content input {
+  flex: 1 1 260px;
   width: 380px;
   max-width: 100%;
+  min-width: 0;
   padding: 16px 22px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: #11151b;
@@ -93,12 +95,17 @@ p span{
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 50px 16px;
+  }
+
   .box {
-    padding: 50px 25px;
+    padding: 40px 20px;
+    border-radius: 18px;
   }
 
   .content p:first-child {
-    font-size: 1.8rem;
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
   }
 
   .content form {
@@ -108,6 +115,7 @@ p span{
 
   .content input,
   .content button {
+    flex: none;
     width: 100%;
     max-width: 450px;
   }

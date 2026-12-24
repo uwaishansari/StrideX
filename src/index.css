@@ -18,10 +18,13 @@ body,
   width: 100%;
   min-height: 100vh;
   background-color: #050608;
+  overflow-x: clip;
 }
 
-body {
-  overflow-x: hidden;
+img,
+svg,
+video {
+  max-width: 100%;
 }
 
 /* Premium Floating Animation */

@@ -10,7 +10,7 @@
   justify-content: center;
   align-items: center;
   min-height: 80vh;
-  padding: 3rem 1.5rem;
+  padding: 2rem 1rem;
   background-color: #050608;
 }
 
@@ -20,10 +20,10 @@
   background: #111217;
   border: 1px solid #27272a;
   border-radius: 1rem;
-  padding: 3rem 2.5rem;
+  padding: 2rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.5rem;
   color: #ffffff;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
@@ -32,10 +32,28 @@
   height: 3px;
   background: #ea580c;
   border-radius: 1rem 1rem 0 0;
-  margin-top: -3rem;
-  margin-left: -2.5rem;
-  margin-right: -2.5rem;
-  margin-bottom: 1rem;
+  margin-top: -2rem;
+  margin-left: -1.25rem;
+  margin-right: -1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .loginContainer {
+    padding: 3rem 1.5rem;
+  }
+
+  .loginForm {
+    padding: 3rem 2.5rem;
+    gap: 2rem;
+  }
+
+  .loginTopGlow {
+    margin-top: -3rem;
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    margin-bottom: 1rem;
+  }
 }
 
 .loginHeader {
@@ -219,6 +237,26 @@
     height: auto;
     position: relative;
     top: 0;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .sidebarButtons {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabBtn {
+    width: auto !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sidebarFooter {
+    margin-top: 0;
+    padding-top: 0.75rem;
   }
 }
 
@@ -344,6 +382,7 @@
    ---------------------------------- */
 .mainWorkspace {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -379,7 +418,9 @@
 
 .headerRight {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 10px 14px;
 }
 
 .serverTimeLabel {
@@ -400,8 +441,16 @@
   background-color: #111217;
   border: 1px solid #27272a;
   border-radius: 0.75rem;
-  padding: 1.5rem;
-  min-height: 70vh;
+  padding: 1rem;
+  min-height: 60vh;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 1.5rem;
+    min-height: 70vh;
+  }
 }
 
 /* ----------------------------------
@@ -416,7 +465,7 @@
 /* Stats Cards Grid */
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -468,10 +517,18 @@
   background-color: #18191e;
   border: 1px solid #27272a;
   border-radius: 0.5rem;
-  padding: 1.5rem;
-  min-height: 18rem;
+  padding: 1.25rem;
+  min-height: 16rem;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .chartCard {
+    padding: 1.5rem;
+    min-height: 18rem;
+  }
 }
 
 .chartTitle {
@@ -539,7 +596,7 @@
 }
 
 .barContainer {
-  width: 2rem;
+  width: clamp(0.85rem, 5vw, 2rem);
   height: 100%;
   display: flex;
   align-items: flex-end;
@@ -612,10 +669,17 @@
   background-color: #18191e;
   border: 1px solid #27272a;
   border-radius: 0.5rem;
-  padding: 1.5rem;
+  padding: 1.25rem;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .activityCard {
+    padding: 1.5rem;
+  }
 }
 
 .activityHeader {
@@ -656,6 +720,8 @@
    ---------------------------------- */
 .tableWrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
   border-radius: 0.375rem;
   border: 1px solid #27272a;
   background-color: #111217;
@@ -1081,7 +1147,15 @@
   background-color: #18191e;
   border: 1px solid #27272a;
   border-radius: 0.5rem;
-  padding: 1.5rem;
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .categoryFormCard,
+  .categoryTableCard {
+    padding: 1.5rem;
+  }
 }
 
 /* ----------------------------------
@@ -1354,4 +1428,127 @@
 
 .couponFormCancelBtn:active {
   transform: scale(0.98);
+}
+
+/* ----------------------------------
+   RESPONSIVE HELPER LAYOUTS
+   ---------------------------------- */
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.formGrid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .formGrid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.orderDetailsLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .orderDetailsLayout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.orderItemRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background-color: #111217;
+}
+
+.orderSubGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid #27272a;
+  padding-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .orderSubGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reportsStatsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .reportsStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reportsStatsGrid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reportsStatsGrid {
+    grid-template-columns: 1fr 1fr 1.5fr;
+  }
+
+  .reportsStatsGrid > :last-child {
+    grid-column: auto;
+  }
+}
+
+.reportsDetailsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .reportsDetailsGrid {
+    grid-template-columns: 1.7fr 1fr;
+  }
+}
+
+.viewStoreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.viewStoreBtn:hover {
+  background: rgba(234, 88, 12, 0.15);
+  border-color: rgba(234, 88, 12, 0.5);
+  color: #ffffff;
 }

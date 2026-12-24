@@ -7,40 +7,56 @@
 .content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 50px 24px 100px;
+  padding: 40px 16px 64px;
   border-top: 1px solid #ffffff0a;
   border-bottom: 1px solid #ffffff0a;
-  
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: 50px 24px 100px;
+  }
 }
 
 /* Heading */
 .heading {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 36px;
 }
 
-/* .heading h2 {
-    font-size: 2.5rem;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #fff;
-    } */
+@media (min-width: 640px) {
+  .heading {
+    margin-bottom: 60px;
+  }
+}
 
 .description {
-  /* max-width: 700px; */
-  margin: 18px auto 0;
+  max-width: 720px;
+  margin: 14px auto 0;
   color: #9ca3af;
-  font-size: 20px;
-  line-height: 1.8;
-  letter-spacing: 0.5px;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  line-height: 1.7;
+  letter-spacing: 0.4px;
 }
 
 /* Products Grid */
 .card {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
 }
 
 .highlight {

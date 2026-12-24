@@ -1151,21 +1151,7 @@ const AdminDashboard = () => {
               type="button"
               onClick={() => window.open("/", "_blank")}
               title="Open Customer Store in New Tab"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "8px 16px",
-                background: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.16)",
-                borderRadius: "8px",
-                color: "#e2e8f0",
-                fontSize: "13px",
-                fontWeight: "600",
-                cursor: "pointer",
-                marginRight: "16px",
-                transition: "all 0.2s"
-              }}
+              className={styles.viewStoreBtn}
             >
               <i className="fa-solid fa-arrow-up-right-from-square"></i> Open Storefront ↗
             </button>
@@ -1456,7 +1442,7 @@ const AdminDashboard = () => {
               {showAddForm ? (
                 /* Add or Edit Product Form */
                 <form onSubmit={handleSaveProduct} className={styles.addForm}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div className={styles.sectionHeaderRow}>
                     <h2 className={styles.workspaceTitle} style={{ margin: 0 }}>
                       {editingProduct ? `Edit Product: ${editingProduct.name}` : "Add New Product"}
                     </h2>
@@ -1672,7 +1658,7 @@ const AdminDashboard = () => {
               ) : (
                 /* Catalog Table */
                 <div className={styles.listContainer}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div className={styles.sectionHeaderRow}>
                     <h2 className={styles.workspaceTitle} style={{ margin: 0 }}>
                       Product Catalog
                     </h2>
@@ -1822,7 +1808,7 @@ const AdminDashboard = () => {
               ) : (
                 /* Categories List Table */
                 <div className={styles.categoryTableCard}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div className={styles.sectionHeaderRow}>
                     <h3 className={styles.chartTitle} style={{ margin: 0 }}>
                       Available Categories ({categoriesList.length})
                     </h3>
@@ -1967,7 +1953,7 @@ const AdminDashboard = () => {
               ) : (
                 /* Brands List Table */
                 <div className={styles.categoryTableCard}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div className={styles.sectionHeaderRow}>
                     <h3 className={styles.chartTitle} style={{ margin: 0 }}>
                       Available Brands ({brandsList.length})
                     </h3>
@@ -2082,7 +2068,7 @@ const AdminDashboard = () => {
                           className={styles.textareaField}
                         />
                       </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                      <div className={styles.formGrid2}>
                         <div className={styles.fieldWrapper}>
                           <label className={styles.label}>Discount Type</label>
                           <select
@@ -2109,7 +2095,7 @@ const AdminDashboard = () => {
                           />
                         </div>
                       </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                      <div className={styles.formGrid2}>
                         <div className={styles.fieldWrapper}>
                           <label className={styles.label}>Minimum Spend (₹)</label>
                           <input
@@ -2133,7 +2119,7 @@ const AdminDashboard = () => {
                           />
                         </div>
                       </div>
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+                      <div className={styles.formGrid2}>
                         <div className={styles.fieldWrapper}>
                           <label className={styles.label}>Usage Limit</label>
                           <input
@@ -2186,7 +2172,7 @@ const AdminDashboard = () => {
               ) : (
                 /* Coupons List Table */
                 <div className={styles.categoryTableCard}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div className={styles.sectionHeaderRow}>
                     <h3 className={styles.chartTitle} style={{ margin: 0 }}>
                       Available Promo Coupons ({couponsList.length})
                     </h3>
@@ -2415,7 +2401,7 @@ const AdminDashboard = () => {
                   </div>
 
                   {/* Two-Column Grid */}
-                  <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "1.5rem" }}>
+                  <div className={styles.orderDetailsLayout}>
                     
                     {/* Left Column - Details */}
                     <div className={styles.categoryFormCard} style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
@@ -2434,15 +2420,7 @@ const AdminDashboard = () => {
                           return (
                             <div 
                               key={index} 
-                              style={{ 
-                                display: "flex", 
-                                justifyContent: "space-between", 
-                                alignItems: "center", 
-                                border: "1px solid #27272a", 
-                                borderRadius: "0.5rem", 
-                                padding: "1rem", 
-                                backgroundColor: "#111217" 
-                              }}
+                              className={styles.orderItemRow}
                             >
                               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                                 <img 
@@ -2468,7 +2446,7 @@ const AdminDashboard = () => {
                       </div>
 
                       {/* Delivery Snapshot & Breakdown */}
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem", borderTop: "1px solid #27272a", paddingTop: "1.5rem" }}>
+                      <div className={styles.orderSubGrid}>
                         
                         {/* Delivery Snapshot */}
                         <div>
@@ -2783,7 +2761,7 @@ const AdminDashboard = () => {
                 </p>
 
                 {/* Top Stats Cards */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.5fr", gap: "1.25rem", marginBottom: "1.5rem" }}>
+                <div className={styles.reportsStatsGrid}>
                   
                   {/* Paid Transactions Card */}
                   <div className={styles.categoryFormCard} style={{ padding: "1.25rem" }}>
@@ -2823,7 +2801,7 @@ const AdminDashboard = () => {
                 </div>
 
                 {/* Two-Column Details Grid */}
-                <div style={{ display: "grid", gridTemplateColumns: "1.7fr 1fr", gap: "1.5rem" }}>
+                <div className={styles.reportsDetailsGrid}>
                   
                   {/* Left Column - Transaction Ledger */}
                   <div className={styles.categoryTableCard}>

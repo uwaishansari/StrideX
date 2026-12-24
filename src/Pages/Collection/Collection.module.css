@@ -17,8 +17,37 @@
 @media (max-width: 900px) {
   .content {
     grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 20px 16px 80px;
+    gap: 24px;
+    padding: 20px 16px 64px;
+  }
+
+  .filter {
+    position: relative;
+    top: 0;
+    max-height: none;
+    overflow-y: visible;
+    padding: 16px 18px;
+  }
+
+  .header {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .filterBody {
+    display: none;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .filterBodyOpen {
+    display: block;
+  }
+
+  .filterChevron {
+    display: inline-block !important;
   }
 }
 
@@ -55,14 +84,28 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.header h3 {
+.filterToggleBtn {
+  background: none;
+  border: none;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  cursor: pointer;
 }
 
-.header button {
+.filterChevron {
+  display: none;
+  font-size: 12px;
+  color: #ea580c;
+}
+
+.resetBtn {
   background: none;
   border: none;
   color: #ef4444;
@@ -73,7 +116,7 @@
   transition: color 0.2s ease;
 }
 
-.header button:hover {
+.resetBtn:hover {
   color: #f87171;
 }
 
@@ -212,8 +255,10 @@
 
 .productContent {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -224,6 +269,35 @@
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   width: 100%;
+}
+
+@media (max-width: 600px) {
+  .allProducts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .productContent {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sortSection {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sortSelect {
+    flex: 1;
+    max-width: 220px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .allProducts {
+    grid-template-columns: 1fr;
+  }
 }
 
 .allProducts > * {

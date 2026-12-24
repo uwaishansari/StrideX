@@ -1,9 +1,15 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: 28px 16px 60px;
   color: #ffffff;
   min-height: 70vh;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 40px 24px 80px;
+  }
 }
 
 .titleWrapper {
@@ -83,14 +89,24 @@
 
 .itemCard {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 16px;
+  gap: 14px;
+  padding: 14px;
   background-color: #111217;
   border: 1.5px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
+  border-radius: 16px;
   transition: border-color 0.25s ease;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .itemCard {
+    flex-wrap: nowrap;
+    padding: 16px;
+    border-radius: 20px;
+  }
 }
 
 .itemCard:hover {
@@ -100,12 +116,15 @@
 .itemDetails {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 220px;
 }
 
 .itemImg {
-  width: 70px;
-  height: 70px;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
   object-fit: contain;
   border-radius: 10px;
   background-color: #18191e;
@@ -113,10 +132,18 @@
   padding: 4px;
 }
 
+@media (min-width: 640px) {
+  .itemImg {
+    width: 70px;
+    height: 70px;
+  }
+}
+
 .infoArea {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .brand {
@@ -131,12 +158,14 @@
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
+  word-break: break-word;
 }
 
 .meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   margin-top: 4px;
   font-size: 12px;
   color: #a1a1aa;
@@ -159,7 +188,22 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@media (min-width: 640px) {
+  .actions {
+    width: auto;
+    justify-content: flex-end;
+    gap: 20px;
+    padding-top: 0;
+    border-top: none;
+    flex-shrink: 0;
+  }
 }
 
 .qtyWrapper {
@@ -235,12 +279,18 @@
   background-color: #111217;
   border: 1.5px solid rgba(255, 255, 255, 0.05);
   border-radius: 20px;
-  padding: 24px;
+  padding: 20px 16px;
   height: fit-content;
   display: flex;
   flex-direction: column;
   gap: 20px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .summaryCard {
+    padding: 24px;
+  }
 }
 
 .summaryTitle {
@@ -335,6 +385,7 @@
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -390,13 +441,15 @@
 
 .couponInputRow {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   position: relative;
 }
 
 .couponInputWrapper {
   position: relative;
-  flex: 1;
+  flex: 1 1 160px;
+  min-width: 0;
   display: flex;
   align-items: center;
 }

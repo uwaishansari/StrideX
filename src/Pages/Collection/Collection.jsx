@@ -14,6 +14,7 @@ const Collection = () => {
   const [showAllBrands, setShowAllBrands] = useState(false);
   const [search, setSearch] = useState("");
   const [sortType, setSortType] = useState("relevant");
+  const [showFilters, setShowFilters] = useState(false);
 
   const allBrands = products 
     ? [...new Set(products.map((p) => p.brand))].filter(Boolean).sort() 
@@ -142,10 +143,19 @@ const Collection = () => {
         {/* Left Sidebar */}
         <aside className={styles.filter}>
           <div className={styles.header}>
-            <h3>Filters</h3>
-            <button onClick={resetAllFilters}>Reset All</button>
+            <button
+              type="button"
+              className={styles.filterToggleBtn}
+              onClick={() => setShowFilters((prev) => !prev)}
+              aria-expanded={showFilters}
+            >
+              <span>Filters</span>
+              <i className={`fa-solid ${showFilters ? "fa-chevron-up" : "fa-chevron-down"} ${styles.filterChevron}`}></i>
+            </button>
+            <button type="button" className={styles.resetBtn} onClick={resetAllFilters}>Reset All</button>
           </div>
 
+          <div className={`${styles.filterBody} ${showFilters ? styles.filterBodyOpen : ""}`}>
           <div className={styles.filterSec}>
             <div className={styles.search}>
               <h4>Search</h4>
@@ -262,6 +272,7 @@ const Collection = () => {
                 {showAllBrands ? "- Show Less" : `+ More Brands (${allBrands.length - 5})`}
               </button>
             )}
+          </div>
           </div>
         </aside>
 

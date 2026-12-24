@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import { assets } from "../../assets/assets";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import styles from "./Navbar.module.css";
@@ -6,8 +6,20 @@ import { ShopContext } from "../../Context/ShopContext";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
   const navigate = useNavigate();
   const { getCartCount, token, userName, wishlist, logout } = useContext(ShopContext);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const navLinkClass = ({ isActive }) =>
     `${styles.navLink} ${isActive ? styles.activeNavLink : ""}`;
@@ -77,18 +89,22 @@ const Navbar = () => {
 
           {/* User Profile / Sign In */}
           {token ? (
-            <div className={styles.profileGroup}>
+            <div
+              ref={profileRef}
+              className={`${styles.profileGroup} ${profileOpen ? styles.profileGroupOpen : ""}`}
+              onClick={() => setProfileOpen((prev) => !prev)}
+            >
               <i className={`fa-regular fa-user ${styles.icon}`}></i>
               <span className={styles.profileName}>{userName || "User"}</span>
-              <div className={styles.dropdownMenu}>
+              <div className={styles.dropdownMenu} onClick={(e) => e.stopPropagation()}>
                 <p className={styles.dropdownHeader}>Hello, {userName || "User"}</p>
-                <p onClick={() => navigate("/my-account")} className={styles.dropdownItem}>
+                <p onClick={() => { setProfileOpen(false); navigate("/my-account"); }} className={styles.dropdownItem}>
                   My Account
                 </p>
-                <p onClick={() => navigate("/order")} className={styles.dropdownItem}>
+                <p onClick={() => { setProfileOpen(false); navigate("/order"); }} className={styles.dropdownItem}>
                   My Orders
                 </p>
-                <p onClick={logout} className={`${styles.dropdownItem} ${styles.dropdownLogout}`}>
+                <p onClick={() => { setProfileOpen(false); logout(); }} className={`${styles.dropdownItem} ${styles.dropdownLogout}`}>
                   Logout
                 </p>
               </div>
@@ -103,6 +119,8 @@ const Navbar = () => {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className={styles.hamburger}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
           >
             <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`}></i>
           </button>

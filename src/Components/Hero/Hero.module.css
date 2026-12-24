@@ -21,19 +21,27 @@
 .hero {
   margin: 0 auto;
   max-width: 1200px;
-  padding: 80px 24px 100px;
+  padding: 40px 16px 64px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 60px;
+  gap: 44px;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    padding: 64px 24px 80px;
+    gap: 56px;
+  }
 }
 
 @media (min-width: 992px) {
   .hero {
     flex-direction: row;
     padding: 100px 24px 120px;
+    gap: 60px;
   }
 }
 
@@ -43,6 +51,7 @@
   align-items: center;
   text-align: center;
   max-width: 550px;
+  width: 100%;
 }
 
 @media (min-width: 992px) {
@@ -67,13 +76,14 @@
 }
 
 .heading h2 {
-  letter-spacing: -2px;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  font-size: 3.5rem;
+  font-size: clamp(2.15rem, 8.5vw, 4.5rem);
   font-weight: 900;
   line-height: 1.05;
   color: #ffffff;
   margin: 0 0 20px 0;
+  word-break: break-word;
 }
 
 .heading h2 div {
@@ -81,32 +91,54 @@
   display: inline;
 }
 
-@media (min-width: 640px) {
-  .heading h2 {
-    font-size: 4.5rem;
-  }
-}
-
 .subheading {
   color: #8a99ad;
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
   font-weight: 500;
   line-height: 1.6;
   max-width: 480px;
-  margin: 0 0 32px 0;
+  margin: 0 auto 32px auto;
+}
+
+@media (min-width: 992px) {
+  .subheading {
+    margin: 0 0 32px 0;
+  }
 }
 
 .buttons {
   display: flex;
-  gap: 16px;
-  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
   width: 100%;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .buttons {
+    gap: 16px;
+    margin-bottom: 48px;
+  }
 }
 
 @media (min-width: 992px) {
   .buttons {
     justify-content: flex-start;
+  }
+}
+
+.explore,
+.series {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .explore,
+  .series {
+    width: 100%;
+    padding: 13px 22px;
   }
 }
 
@@ -167,8 +199,15 @@
 
 .brands {
   display: flex;
-  gap: 40px;
+  flex-wrap: wrap;
+  gap: 20px 32px;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .brands {
+    gap: 40px;
+  }
 }
 
 @media (min-width: 992px) {
@@ -185,7 +224,7 @@
 
 .numbers {
   color: #ffffff;
-  font-size: 1.75rem;
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
   font-weight: 900;
   letter-spacing: -0.5px;
 }
@@ -209,12 +248,13 @@
   position: relative;
   width: 100%;
   max-width: 500px;
+  padding: 16px 0;
 }
 
 .glowCircle {
   position: absolute;
-  width: 280px;
-  height: 280px;
+  width: min(280px, 72vw);
+  height: min(280px, 72vw);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(234, 88, 12, 0.15) 0%, transparent 70%);
   filter: blur(40px);
@@ -225,8 +265,8 @@
 
 .ringCircle {
   position: absolute;
-  width: 320px;
-  height: 320px;
+  width: min(320px, 82vw);
+  height: min(320px, 82vw);
   border-radius: 50%;
   border: 1.5px dashed rgba(234, 88, 12, 0.15);
   pointer-events: none;
@@ -235,7 +275,8 @@
 }
 
 .shoeImg {
-  max-width: 100%;
+  width: 100%;
+  max-width: 460px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));

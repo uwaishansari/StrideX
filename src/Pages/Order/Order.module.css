@@ -1,9 +1,15 @@
 .container {
   max-width: 1152px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 1.75rem 1rem 3rem;
   color: #ffffff;
   min-height: 75vh;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 2.5rem 1.5rem;
+  }
 }
 
 .titleWrapper {
@@ -40,14 +46,21 @@
 }
 
 .orderCard {
-  padding: 1.5rem;
+  padding: 1.15rem;
   background-color: #0b0c10;
   border: 1px solid #262626;
   border-radius: 0.75rem;
   transition: border-color 0.2s ease;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .orderCard {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
 }
 
 .orderCard:hover {
@@ -57,6 +70,7 @@
 @media (min-width: 768px) {
   .orderCard {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
   }
@@ -64,13 +78,22 @@
 
 .itemInfo {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+@media (min-width: 640px) {
+  .itemInfo {
+    align-items: center;
+  }
 }
 
 .itemImg {
   width: 4rem;
   height: 4rem;
+  flex-shrink: 0;
   object-fit: cover;
   border-radius: 0.5rem;
   background-color: #121319;
@@ -80,6 +103,7 @@
 .detailsArea {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brandName {
@@ -91,9 +115,10 @@
 }
 
 .itemName {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: #ffffff;
+  word-break: break-word;
 }
 
 .metaRow {
@@ -141,14 +166,17 @@
 
 .statusControls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 2.5rem;
+  gap: 12px 20px;
 }
 
 @media (min-width: 768px) {
   .statusControls {
     justify-content: flex-end;
+    gap: 1.75rem;
+    flex-shrink: 0;
   }
 }
 
@@ -212,8 +240,9 @@
 ==================================== */
 
 .trackerContainer {
-  margin-top: 20px;
-  padding: 24px;
+  flex: 1 0 100%;
+  margin-top: 8px;
+  padding: 18px 14px;
   background-color: #121319;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -221,6 +250,12 @@
   flex-direction: column;
   gap: 20px;
   width: 100%;
+}
+
+@media (min-width: 640px) {
+  .trackerContainer {
+    padding: 24px;
+  }
 }
 
 .stepper {
@@ -346,7 +381,7 @@
     top: 32px;
     left: 15px;
     width: 2px;
-    height: calc(100% + 16px);
+    height: calc(100% - 16px);
   }
   
   .stepLabel {
@@ -356,7 +391,8 @@
 
 .btnGroup {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   align-items: center;
 }
 

@@ -2,9 +2,21 @@
   min-height: 100vh;
   background-color: #0b0c11;
   color: #ffffff;
-  padding: 80px 20px 40px 20px;
+  padding: 32px 14px 48px 14px;
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 56px 20px 48px 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    padding: 80px 20px 40px 20px;
+  }
 }
 
 .wrapper {
@@ -63,6 +75,46 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+@media (max-width: 991px) {
+  .sidebar {
+    padding: 16px;
+  }
+
+  .profileHeader {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .menuItem {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+  }
+
+  .activeItem::before {
+    left: 15%;
+    top: auto;
+    bottom: 0;
+    height: 3px;
+    width: 70%;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .logoutWrapper {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
 }
 
 .menuItem {
@@ -164,12 +216,20 @@
   background-color: #111217;
   border: 1px solid #27272a;
   border-radius: 12px;
-  padding: 32px;
-  min-height: 500px;
+  padding: 20px 16px;
+  min-height: 400px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .mainContent {
+    padding: 32px;
+    min-height: 500px;
+  }
 }
 
 .tabTitle {
-  font-size: 1.75rem;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
   font-weight: 800;
   margin: 0 0 6px 0;
   color: #ffffff;
@@ -235,8 +295,10 @@
 
 .recentHeader {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   margin-bottom: 1.25rem;
 }
 
@@ -570,8 +632,10 @@
    ---------------------------------- */
 .tabHeaderWithBtn {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
@@ -612,6 +676,7 @@
 
 .formButtons {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 1.5rem;
 }
@@ -787,12 +852,20 @@
 
 .receiptGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   background-color: #18191e;
   border: 1px solid #27272a;
-  padding: 16px 20px;
+  padding: 16px;
   border-radius: 8px;
+}
+
+@media (min-width: 520px) {
+  .receiptGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 16px 20px;
+  }
 }
 
 .receiptLabel {
@@ -828,8 +901,10 @@
 
 .receiptItemRow {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 0.85rem;
   border-bottom: 1px dashed #27272a;
   padding-bottom: 8px;
@@ -897,9 +972,10 @@
 }
 
 .overlayFooter {
-  padding: 16px 24px;
+  padding: 16px 20px;
   border-top: 1px solid #27272a;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;
 }
