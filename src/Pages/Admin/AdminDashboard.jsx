@@ -1794,10 +1794,19 @@ const AdminDashboard = () => {
               {showAddForm ? (
                 /* Add or Edit Product Form */
                 <form onSubmit={handleSaveProduct} className={styles.addForm}>
-                  <div className={styles.sectionHeaderRow}>
-                    <h2 className={styles.workspaceTitle} style={{ margin: 0 }}>
-                      {editingProduct ? `Edit Product: ${editingProduct.name}` : "Add New Product"}
-                    </h2>
+                  <div className={styles.formHeaderBar}>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className={editingProduct ? "fa-solid fa-pen-to-square" : "fa-solid fa-plus"}></i>
+                      </div>
+                      <h2 className={styles.unifiedHeading}>
+                        {editingProduct ? `Edit Product: ${editingProduct.name}` : "Add New Product"}
+                      </h2>
+                      <span className={editingProduct ? styles.modePillEdit : styles.modePillNew}>
+                        <span className={styles.badgeDot} style={{ backgroundColor: editingProduct ? "#f59e0b" : "#10b981" }}></span>
+                        {editingProduct ? "Editing" : "New Entry"}
+                      </span>
+                    </div>
                     <button 
                       type="button" 
                       onClick={() => { setShowAddForm(false); setEditingProduct(null); }} 
@@ -1807,187 +1816,221 @@ const AdminDashboard = () => {
                     </button>
                   </div>
 
-                  <div className={styles.grid2}>
+                  {/* Section 1: Basic Information */}
+                  <div className={styles.formSectionCard}>
+                    <h4 className={styles.formSectionTitle}>
+                      <i className="fa-solid fa-circle-info"></i> Basic Information
+                    </h4>
+                    <div className={styles.grid2}>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Product Name</label>
+                        <input
+                          required
+                          type="text"
+                          placeholder="e.g. Nike Air Force 1"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className={styles.inputField}
+                        />
+                      </div>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Brand</label>
+                        <select
+                          required
+                          value={brand}
+                          onChange={(e) => setBrand(e.target.value)}
+                          className={styles.selectField}
+                        >
+                          <option value="">Select Brand</option>
+                          {brandsList.length > 0 ? (
+                            brandsList.map((b) => (
+                              <option key={b._id} value={b.name}>{b.name}</option>
+                            ))
+                          ) : (
+                            <>
+                              <option value="Nike">Nike</option>
+                              <option value="Adidas">Adidas</option>
+                              <option value="Puma">Puma</option>
+                              <option value="Jordan">Jordan</option>
+                            </>
+                          )}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className={styles.grid3}>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Category</label>
+                        <select
+                          value={category}
+                          onChange={(e) => setCategory(e.target.value)}
+                          className={styles.selectField}
+                        >
+                          {categoriesList.length > 0 ? (
+                            categoriesList.map((cat) => (
+                              <option key={cat._id} value={cat.name}>{cat.name}</option>
+                            ))
+                          ) : (
+                            <>
+                              <option value="Running">Running</option>
+                              <option value="Casual">Casual</option>
+                              <option value="Training">Training</option>
+                              <option value="Basketball">Basketball</option>
+                              <option value="Walking">Walking</option>
+                              <option value="Outdoor">Outdoor</option>
+                              <option value="Sports">Sports</option>
+                            </>
+                          )}
+                        </select>
+                      </div>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Gender</label>
+                        <select
+                          value={gender}
+                          onChange={(e) => setGender(e.target.value)}
+                          className={styles.selectField}
+                        >
+                          <option value="Men">Men</option>
+                          <option value="Women">Women</option>
+                          <option value="Unisex">Unisex</option>
+                        </select>
+                      </div>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Price (₹)</label>
+                        <input
+                          required
+                          type="number"
+                          placeholder="e.g. 8999"
+                          value={price}
+                          onChange={(e) => setPrice(e.target.value)}
+                          className={styles.inputField}
+                        />
+                      </div>
+                    </div>
+
                     <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Product Name</label>
+                      <label className={styles.label}>Description</label>
+                      <textarea
+                        required
+                        rows={3}
+                        placeholder="Product details and descriptions..."
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        className={styles.textareaField}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Section 2: Inventory & Labels */}
+                  <div className={styles.formSectionCard}>
+                    <h4 className={styles.formSectionTitle}>
+                      <i className="fa-solid fa-boxes-stacked"></i> Inventory &amp; Merchandising
+                    </h4>
+                    <div className={styles.grid2}>
+                      <div className={styles.fieldWrapper}>
+                        <label className={styles.label}>Stock Availability</label>
+                        <input
+                          required
+                          type="number"
+                          value={stock}
+                          onChange={(e) => setStock(e.target.value)}
+                          className={styles.inputField}
+                        />
+                      </div>
+                      <div className={styles.checkboxGroup}>
+                        <label className={styles.checkboxLabel}>
+                          <input
+                            type="checkbox"
+                            checked={isNewProduct}
+                            onChange={(e) => setIsNewProduct(e.target.checked)}
+                            className={styles.checkboxInput}
+                          />
+                          <span>Mark as New</span>
+                        </label>
+                        <label className={styles.checkboxLabel}>
+                          <input
+                            type="checkbox"
+                            checked={bestSeller}
+                            onChange={(e) => setBestSeller(e.target.checked)}
+                            className={styles.checkboxInput}
+                          />
+                          <span>Mark as Best Seller</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className={styles.fieldWrapper}>
+                      <label className={styles.label}>Select Available Sizes (UK)</label>
+                      <div className={styles.sizesContainer}>
+                        {[5, 6, 7, 8, 9, 10, 11].map((size) => (
+                          <button
+                            key={size}
+                            type="button"
+                            onClick={() => toggleSize(size)}
+                            className={
+                              `${styles.sizeButton} ${
+                                sizes.includes(size) ? styles.selectedSize : styles.unselectedSize
+                              }`
+                            }
+                          >
+                            {size}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 3: Product Images with Live Previews */}
+                  <div className={styles.formSectionCard}>
+                    <h4 className={styles.formSectionTitle}>
+                      <i className="fa-solid fa-images"></i> Product Images URLs / Paths
+                    </h4>
+                    <div className={styles.imageInputRow}>
+                      {imageUrl1 ? (
+                        <img src={imageUrl1} alt="Preview 1" className={styles.imagePreviewThumb} />
+                      ) : (
+                        <div className={styles.imagePreviewPlaceholder}><i className="fa-regular fa-image"></i></div>
+                      )}
                       <input
                         required
                         type="text"
-                        placeholder="e.g. Nike Air Force 1"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className={styles.inputField}
+                        placeholder="Image URL 1 (e.g. /shoes/shoe1-1.jpeg or web address)"
+                        value={imageUrl1}
+                        onChange={(e) => setImageUrl1(e.target.value)}
+                        className={styles.smallInput}
                       />
                     </div>
-                    <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Brand</label>
-                      <select
-                        required
-                        value={brand}
-                        onChange={(e) => setBrand(e.target.value)}
-                        className={styles.selectField}
-                      >
-                        <option value="">Select Brand</option>
-                        {brandsList.length > 0 ? (
-                          brandsList.map((b) => (
-                            <option key={b._id} value={b.name}>{b.name}</option>
-                          ))
-                        ) : (
-                          <>
-                            <option value="Nike">Nike</option>
-                            <option value="Adidas">Adidas</option>
-                            <option value="Puma">Puma</option>
-                            <option value="Jordan">Jordan</option>
-                          </>
-                        )}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className={styles.grid3}>
-                    <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Category</label>
-                      <select
-                        value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                        className={styles.selectField}
-                      >
-                        {categoriesList.length > 0 ? (
-                          categoriesList.map((cat) => (
-                            <option key={cat._id} value={cat.name}>{cat.name}</option>
-                          ))
-                        ) : (
-                          <>
-                            <option value="Running">Running</option>
-                            <option value="Casual">Casual</option>
-                            <option value="Training">Training</option>
-                            <option value="Basketball">Basketball</option>
-                            <option value="Walking">Walking</option>
-                            <option value="Outdoor">Outdoor</option>
-                            <option value="Sports">Sports</option>
-                          </>
-                        )}
-                      </select>
-                    </div>
-                    <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Gender</label>
-                      <select
-                        value={gender}
-                        onChange={(e) => setGender(e.target.value)}
-                        className={styles.selectField}
-                      >
-                        <option value="Men">Men</option>
-                        <option value="Women">Women</option>
-                        <option value="Unisex">Unisex</option>
-                      </select>
-                    </div>
-                    <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Price (₹)</label>
+                    <div className={styles.imageInputRow}>
+                      {imageUrl2 ? (
+                        <img src={imageUrl2} alt="Preview 2" className={styles.imagePreviewThumb} />
+                      ) : (
+                        <div className={styles.imagePreviewPlaceholder}><i className="fa-regular fa-image"></i></div>
+                      )}
                       <input
-                        required
-                        type="number"
-                        placeholder="e.g. 8999"
-                        value={price}
-                        onChange={(e) => setPrice(e.target.value)}
-                        className={styles.inputField}
+                        type="text"
+                        placeholder="Image URL 2 (Optional)"
+                        value={imageUrl2}
+                        onChange={(e) => setImageUrl2(e.target.value)}
+                        className={styles.smallInput}
                       />
                     </div>
-                  </div>
-
-                  <div className={styles.fieldWrapper}>
-                    <label className={styles.label}>Description</label>
-                    <textarea
-                      required
-                      rows={3}
-                      placeholder="Product details and descriptions..."
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      className={styles.textareaField}
-                    />
-                  </div>
-
-                  <div className={styles.grid2}>
-                    <div className={styles.fieldWrapper}>
-                      <label className={styles.label}>Stock Availability</label>
+                    <div className={styles.imageInputRow}>
+                      {imageUrl3 ? (
+                        <img src={imageUrl3} alt="Preview 3" className={styles.imagePreviewThumb} />
+                      ) : (
+                        <div className={styles.imagePreviewPlaceholder}><i className="fa-regular fa-image"></i></div>
+                      )}
                       <input
-                        required
-                        type="number"
-                        value={stock}
-                        onChange={(e) => setStock(e.target.value)}
-                        className={styles.inputField}
+                        type="text"
+                        placeholder="Image URL 3 (Optional)"
+                        value={imageUrl3}
+                        onChange={(e) => setImageUrl3(e.target.value)}
+                        className={styles.smallInput}
                       />
                     </div>
-                    <div className={styles.checkboxGroup}>
-                      <label className={styles.checkboxLabel}>
-                        <input
-                          type="checkbox"
-                          checked={isNewProduct}
-                          onChange={(e) => setIsNewProduct(e.target.checked)}
-                          className={styles.checkboxInput}
-                        />
-                        <span>Mark as New</span>
-                      </label>
-                      <label className={styles.checkboxLabel}>
-                        <input
-                          type="checkbox"
-                          checked={bestSeller}
-                          onChange={(e) => setBestSeller(e.target.checked)}
-                          className={styles.checkboxInput}
-                        />
-                        <span>Mark as Best Seller</span>
-                      </label>
-                    </div>
                   </div>
 
-                  {/* Image URLs */}
-                  <div className={styles.addForm}>
-                    <label className={styles.label}>Product Images URLs / Paths</label>
-                    <input
-                      required
-                      type="text"
-                      placeholder="Image URL 1 (e.g. /shoes/shoe1-1.jpeg or web address)"
-                      value={imageUrl1}
-                      onChange={(e) => setImageUrl1(e.target.value)}
-                      className={styles.smallInput}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Image URL 2 (Optional)"
-                      value={imageUrl2}
-                      onChange={(e) => setImageUrl2(e.target.value)}
-                      className={styles.smallInput}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Image URL 3 (Optional)"
-                      value={imageUrl3}
-                      onChange={(e) => setImageUrl3(e.target.value)}
-                      className={styles.smallInput}
-                    />
-                  </div>
-
-                  {/* Shoe Sizes */}
-                  <div className={styles.fieldWrapper}>
-                    <label className={styles.label}>Select Available Sizes</label>
-                    <div className={styles.sizesContainer}>
-                      {[5, 6, 7, 8, 9, 10, 11].map((size) => (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() => toggleSize(size)}
-                          className={
-                            `${styles.sizeButton} ${
-                              sizes.includes(size) ? styles.selectedSize : styles.unselectedSize
-                            }`
-                          }
-                        >
-                          {size}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div style={{ display: "flex", gap: "12px", marginTop: "1.25rem" }}>
+                  <div className={styles.formActionBar}>
                     <button
                       type="submit"
                       className={styles.couponFormSubmitBtn}
@@ -2106,8 +2149,20 @@ const AdminDashboard = () => {
             <div className={styles.categoriesCrudContainer}>
               {showCategoryForm ? (
                 /* Category Form */
-                <div style={{ width: "100%" }}>
-                  <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: "1rem" }}>
+                <div className={styles.plainSectionWrap}>
+                  <div className={styles.formHeaderBar}>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className={editingCategory ? "fa-solid fa-pen-to-square" : "fa-solid fa-tags"}></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>
+                        {editingCategory ? "Edit Category Details" : "Create New Category"}
+                      </h3>
+                      <span className={editingCategory ? styles.modePillEdit : styles.modePillNew}>
+                        <span className={styles.badgeDot} style={{ backgroundColor: editingCategory ? "#f59e0b" : "#10b981" }}></span>
+                        {editingCategory ? "Editing" : "New Entry"}
+                      </span>
+                    </div>
                     <button 
                       type="button" 
                       onClick={handleCancelEditCategory} 
@@ -2116,10 +2171,7 @@ const AdminDashboard = () => {
                       <i className="fa-solid fa-arrow-left"></i> Back to Categories
                     </button>
                   </div>
-                  <div className={styles.categoryFormCard}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0, marginBottom: "1.5rem", paddingBottom: "0.75rem", borderBottom: "1px solid #27272a" }}>
-                      {editingCategory ? "Edit Category Details" : "Create New Category"}
-                    </h3>
+                  <div className={styles.formSectionCard}>
                     <form onSubmit={handleSaveCategory} className={styles.addForm}>
                       <div className={styles.fieldWrapper}>
                         <label className={styles.label}>Category Name</label>
@@ -2255,8 +2307,20 @@ const AdminDashboard = () => {
             <div className={styles.categoriesCrudContainer}>
               {showBrandForm ? (
                 /* Brand Form */
-                <div style={{ width: "100%" }}>
-                  <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: "1rem" }}>
+                <div className={styles.plainSectionWrap}>
+                  <div className={styles.formHeaderBar}>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className={editingBrand ? "fa-solid fa-pen-to-square" : "fa-solid fa-copyright"}></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>
+                        {editingBrand ? "Edit Brand Details" : "Create New Brand"}
+                      </h3>
+                      <span className={editingBrand ? styles.modePillEdit : styles.modePillNew}>
+                        <span className={styles.badgeDot} style={{ backgroundColor: editingBrand ? "#f59e0b" : "#10b981" }}></span>
+                        {editingBrand ? "Editing" : "New Entry"}
+                      </span>
+                    </div>
                     <button 
                       type="button" 
                       onClick={handleCancelEditBrand} 
@@ -2265,10 +2329,7 @@ const AdminDashboard = () => {
                       <i className="fa-solid fa-arrow-left"></i> Back to Brands
                     </button>
                   </div>
-                  <div className={styles.categoryFormCard}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0, marginBottom: "1.5rem", paddingBottom: "0.75rem", borderBottom: "1px solid #27272a" }}>
-                      {editingBrand ? "Edit Brand Details" : "Create New Brand"}
-                    </h3>
+                  <div className={styles.formSectionCard}>
                     <form onSubmit={handleSaveBrand} className={styles.addForm}>
                       <div className={styles.fieldWrapper}>
                         <label className={styles.label}>Brand Name</label>
@@ -2404,8 +2465,20 @@ const AdminDashboard = () => {
             <div className={styles.categoriesCrudContainer}>
               {showCouponForm ? (
                 /* Coupon Form */
-                <div style={{ width: "100%" }}>
-                  <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: "1rem" }}>
+                <div className={styles.plainSectionWrap}>
+                  <div className={styles.formHeaderBar}>
+                    <div className={styles.unifiedTitleGroup}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className={editingCoupon ? "fa-solid fa-pen-to-square" : "fa-solid fa-ticket"}></i>
+                      </div>
+                      <h3 className={styles.unifiedHeading}>
+                        {editingCoupon ? `Edit Coupon: ${editingCoupon.code}` : "Create New Coupon"}
+                      </h3>
+                      <span className={editingCoupon ? styles.modePillEdit : styles.modePillNew}>
+                        <span className={styles.badgeDot} style={{ backgroundColor: editingCoupon ? "#f59e0b" : "#10b981" }}></span>
+                        {editingCoupon ? "Editing" : "New Entry"}
+                      </span>
+                    </div>
                     <button 
                       type="button" 
                       onClick={handleCancelEditCoupon} 
@@ -2414,10 +2487,7 @@ const AdminDashboard = () => {
                       <i className="fa-solid fa-arrow-left"></i> Back to Coupons
                     </button>
                   </div>
-                  <div className={styles.categoryFormCard}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0, marginBottom: "1.5rem", paddingBottom: "0.75rem", borderBottom: "1px solid #27272a" }}>
-                      {editingCoupon ? `Edit Coupon: ${editingCoupon.code}` : "Create New Coupon"}
-                    </h3>
+                  <div className={styles.formSectionCard}>
                     <form onSubmit={handleSaveCoupon} className={styles.addForm}>
                       <div className={styles.fieldWrapper}>
                         <label className={styles.label}>Coupon Code</label>
