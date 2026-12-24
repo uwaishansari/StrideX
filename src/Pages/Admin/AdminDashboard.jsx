@@ -974,6 +974,7 @@ const AdminDashboard = () => {
         </div>
         
         <div className={styles.sidebarButtons}>
+          <span className={styles.navSectionLabel}>Overview</span>
           <button
             onClick={() => setActiveTab("dashboard")}
             className={
@@ -984,7 +985,8 @@ const AdminDashboard = () => {
           >
             <i className="fa-solid fa-chart-line"></i> Dashboard Overview
           </button>
-          
+
+          <span className={styles.navSectionLabel}>Catalog</span>
           <button
             onClick={() => {
               setActiveTab("catalog");
@@ -1049,6 +1051,7 @@ const AdminDashboard = () => {
             <i className="fa-solid fa-ticket"></i> Coupons CRUD
           </button>
 
+          <span className={styles.navSectionLabel}>Sales & CRM</span>
           <button
             onClick={() => setActiveTab("orders")}
             className={
@@ -1116,8 +1119,16 @@ const AdminDashboard = () => {
         </div>
 
         <div className={styles.sidebarFooter}>
+          <div className={styles.adminProfileMini}>
+            <div className={styles.adminAvatar}>A</div>
+            <div className={styles.adminMeta}>
+              <span className={styles.adminName}>Administrator</span>
+              <span className={styles.adminRoleText}>Super Admin</span>
+            </div>
+          </div>
           <button onClick={handleLogout} className={styles.logoutBtn}>
-            Log Out <i className="fa-solid fa-arrow-right"></i>
+            <span><i className="fa-solid fa-right-from-bracket" style={{ marginRight: "8px" }}></i>Log Out</span>
+            <i className="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -1128,22 +1139,28 @@ const AdminDashboard = () => {
         <div className={styles.workspaceHeader}>
           <div className={styles.headerLeft}>
             <h1 className={styles.workspaceMainTitle}>
-              {activeTab === "dashboard" && "Dashboard"}
+              {activeTab === "dashboard" && "Command Center"}
               {activeTab === "catalog" && "Product Catalog"}
-              {activeTab === "categories" && "Categories CRUD"}
-              {activeTab === "brands" && "Brands CRUD"}
-              {activeTab === "coupons" && "Coupons CRUD"}
+              {activeTab === "categories" && "Categories"}
+              {activeTab === "brands" && "Brands"}
+              {activeTab === "coupons" && "Coupons & Offers"}
               {activeTab === "orders" && "Order Management"}
               {activeTab === "users" && "User Accounts"}
+              {activeTab === "reviews" && "Reviews Manager"}
+              {activeTab === "subscribers" && "Subscribers List"}
+              {activeTab === "reports" && "Sales Reports"}
             </h1>
             <p className={styles.workspaceSubtitle}>
-              {activeTab === "dashboard" && "Real-time sales statistics and administration modules."}
+              {activeTab === "dashboard" && "Real-time revenue, orders, inventory, and customer insights."}
               {activeTab === "catalog" && "Manage items in stock, insert new designs, and edit details."}
               {activeTab === "categories" && "Manage footwear classifications, insert new collections, edit details, or remove categories."}
               {activeTab === "brands" && "Manage footwear brands, insert new collections, edit details, or remove brands."}
               {activeTab === "coupons" && "Manage discount promo codes, minimum cart spends, discount values, and validity."}
               {activeTab === "orders" && "Track customer purchases, packing status, and update shipment stages."}
               {activeTab === "users" && "Registered user accounts database and administration permissions."}
+              {activeTab === "reviews" && "Moderate customer product ratings, feedback, and testimonials."}
+              {activeTab === "subscribers" && "Newsletter audience list and campaign-ready email contacts."}
+              {activeTab === "reports" && "Revenue breakdown, AOV metrics, and completed transaction ledger."}
             </p>
           </div>
           <div className={styles.headerRight}>
@@ -1153,51 +1170,101 @@ const AdminDashboard = () => {
               title="Open Customer Store in New Tab"
               className={styles.viewStoreBtn}
             >
-              <i className="fa-solid fa-arrow-up-right-from-square"></i> Open Storefront ↗
+              <i className="fa-solid fa-arrow-up-right-from-square"></i> Open Storefront
             </button>
             <span className={styles.serverTimeLabel}>
-              Server Time: <strong className={styles.serverTimeValue}>{serverTime.toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</strong>
+              <span className={styles.liveDot}></span>
+              <span className={styles.liveText}>LIVE</span>
+              <strong className={styles.serverTimeValue}>{serverTime.toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</strong>
             </span>
           </div>
         </div>
 
         {/* Panel wrapper */}
-        <div className={styles.panel}>
+        <div className={activeTab === "dashboard" ? styles.panelTransparent : styles.panel}>
           {/* DASHBOARD OVERVIEW */}
           {activeTab === "dashboard" && (
             <div className={styles.dashboardTab}>
               
-              {/* Stats Row */}
+              {/* Hero KPI Bento Grid */}
               <div className={styles.statsGrid}>
-                <div className={styles.statCard}>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statLabel}>TOTAL PRODUCTS</span>
-                    <h3 className={styles.statValue}>{totalProducts}</h3>
-                  </div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statLabel}>TOTAL USERS</span>
-                    <h3 className={styles.statValue}>{usersList.length}</h3>
-                  </div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statLabel}>TOTAL ORDERS</span>
-                    <h3 className={styles.statValue}>{totalOrders}</h3>
-                  </div>
-                </div>
                 <div className={`${styles.statCard} ${styles.revenueCard}`}>
-                  <div className={styles.statInfo}>
+                  <div className={styles.revenueGlow}></div>
+                  <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>TOTAL REVENUE</span>
-                    <h3 className={styles.statValue}>₹{totalRevenue.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</h3>
+                    <div className={`${styles.statIconBox} ${styles.iconOrange}`}>
+                      <i className="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                  </div>
+                  <div className={styles.revenueHeroBody}>
+                    <h3 className={styles.statValueHero}>₹{totalRevenue.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</h3>
+                    <div className={styles.revenueMetaRow}>
+                      <span className={styles.revenuePill}>
+                        <i className="fa-solid fa-arrow-trend-up"></i> Active Store
+                      </span>
+                      <span className={styles.revenueHint}>Paid &amp; Delivered Revenue</span>
+                    </div>
+                  </div>
+                  <div className={styles.revenueBottomStrip}>
+                    <div>
+                      <span className={styles.miniLabel}>PAID</span>
+                      <strong className={styles.miniVal}>{orderList.filter(o => o.payment === true).length}</strong>
+                    </div>
+                    <div className={styles.miniDivider}></div>
+                    <div>
+                      <span className={styles.miniLabel}>DELIVERED</span>
+                      <strong className={styles.miniVal}>{orderList.filter(o => o.status === "Delivered").length}</strong>
+                    </div>
+                    <div className={styles.miniDivider}></div>
+                    <div>
+                      <span className={styles.miniLabel}>PENDING</span>
+                      <strong className={styles.miniVal}>{orderList.filter(o => o.status !== "Delivered").length}</strong>
+                    </div>
                   </div>
                 </div>
+
                 <div className={styles.statCard}>
-                  <div className={styles.statInfo}>
-                    <span className={styles.statLabel}>AVG ORDER VALUE</span>
-                    <h3 className={styles.statValue}>₹{averageOrderValue.toLocaleString('en-IN')}</h3>
+                  <div className={styles.statTopRow}>
+                    <span className={styles.statLabel}>TOTAL PRODUCTS</span>
+                    <div className={`${styles.statIconBox} ${styles.iconBlue}`}>
+                      <i className="fa-solid fa-shoe-prints"></i>
+                    </div>
                   </div>
+                  <h3 className={styles.statValue}>{totalProducts}</h3>
+                  <span className={styles.statSubtext}>Active catalog SKUs</span>
+                </div>
+
+                <div className={styles.statCard}>
+                  <div className={styles.statTopRow}>
+                    <span className={styles.statLabel}>TOTAL USERS</span>
+                    <div className={`${styles.statIconBox} ${styles.iconViolet}`}>
+                      <i className="fa-solid fa-users"></i>
+                    </div>
+                  </div>
+                  <h3 className={styles.statValue}>{usersList.length}</h3>
+                  <span className={styles.statSubtext}>Registered customers</span>
+                </div>
+
+                <div className={styles.statCard}>
+                  <div className={styles.statTopRow}>
+                    <span className={styles.statLabel}>TOTAL ORDERS</span>
+                    <div className={`${styles.statIconBox} ${styles.iconAmber}`}>
+                      <i className="fa-solid fa-bag-shopping"></i>
+                    </div>
+                  </div>
+                  <h3 className={styles.statValue}>{totalOrders}</h3>
+                  <span className={styles.statSubtext}>All-time purchases</span>
+                </div>
+
+                <div className={styles.statCard}>
+                  <div className={styles.statTopRow}>
+                    <span className={styles.statLabel}>AVG ORDER VALUE</span>
+                    <div className={`${styles.statIconBox} ${styles.iconEmerald}`}>
+                      <i className="fa-solid fa-chart-line"></i>
+                    </div>
+                  </div>
+                  <h3 className={styles.statValue}>₹{averageOrderValue.toLocaleString('en-IN')}</h3>
+                  <span className={styles.statSubtext}>Per order average</span>
                 </div>
               </div>
 
@@ -1205,7 +1272,15 @@ const AdminDashboard = () => {
               <div className={styles.chartsGrid}>
                 {/* Monthly Sales Analytics bar chart */}
                 <div className={styles.chartCard}>
-                  <h3 className={styles.chartTitle}>Monthly Sales Analytics (Paid/Delivered Revenue)</h3>
+                  <div className={styles.cardHeaderRow}>
+                    <div className={styles.cardHeaderLeft}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-chart-column"></i>
+                      </div>
+                      <h3 className={styles.chartTitle}>Monthly Sales Analytics</h3>
+                    </div>
+                    <span className={styles.cardPill}>6M Window</span>
+                  </div>
                   {orderList.length === 0 ? (
                     <div className={styles.emptyChart}>No sales data available</div>
                   ) : (
@@ -1227,7 +1302,7 @@ const AdminDashboard = () => {
                                     <div 
                                       className={styles.barFill} 
                                       style={{ height: `${pct}%` }}
-                                      title={`₹${m.revenue.toLocaleString('en-IN')}`}
+                                      title={`${m.label}: ₹${m.revenue.toLocaleString('en-IN')}`}
                                     />
                                   </div>
                                   <span className={styles.barLabel}>{m.label}</span>
@@ -1243,7 +1318,15 @@ const AdminDashboard = () => {
 
                 {/* Sales Graph Card */}
                 <div className={styles.chartCard}>
-                  <h3 className={styles.chartTitle}>Sales Trend (Last 8 Orders)</h3>
+                  <div className={styles.cardHeaderRow}>
+                    <div className={styles.cardHeaderLeft}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
+                        <i className="fa-solid fa-wave-square"></i>
+                      </div>
+                      <h3 className={styles.chartTitle}>Sales Trend</h3>
+                    </div>
+                    <span className={styles.cardPill}>Last 8 Orders</span>
+                  </div>
                   {orderList.length === 0 ? (
                     <div className={styles.emptyChart}>No orders to plot</div>
                   ) : (
@@ -1255,32 +1338,51 @@ const AdminDashboard = () => {
                           <svg viewBox={`0 0 ${gp.width} ${gp.height}`} className={styles.salesSvg}>
                             <defs>
                               <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#ea580c" stopOpacity="0.4" />
+                                <stop offset="0%" stopColor="#ff6b1a" stopOpacity="0.45" />
                                 <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
                               </linearGradient>
+                              <linearGradient id="salesLineGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stopColor="#f97316" />
+                                <stop offset="50%" stopColor="#fb923c" />
+                                <stop offset="100%" stopColor="#ea580c" />
+                              </linearGradient>
+                              <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feMerge>
+                                  <feMergeNode in="blur" />
+                                  <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                              </filter>
                             </defs>
                             
-                            {/* Gridlines */}
-                            <line x1={gp.paddingX} y1={gp.paddingY} x2={gp.width - gp.paddingX} y2={gp.paddingY} stroke="rgba(255,255,255,0.05)" />
-                            <line x1={gp.paddingX} y1={(gp.height) / 2} x2={gp.width - gp.paddingX} y2={(gp.height) / 2} stroke="rgba(255,255,255,0.05)" />
+                            {/* Dashed Gridlines */}
+                            <line x1={gp.paddingX} y1={gp.paddingY} x2={gp.width - gp.paddingX} y2={gp.paddingY} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
+                            <line x1={gp.paddingX} y1={(gp.height) / 2} x2={gp.width - gp.paddingX} y2={(gp.height) / 2} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
                             <line x1={gp.paddingX} y1={gp.height - gp.paddingY} x2={gp.width - gp.paddingX} y2={gp.height - gp.paddingY} stroke="rgba(255,255,255,0.1)" />
                             
                             {/* Area Fill */}
                             <path d={gp.areaPath} fill="url(#salesGrad)" />
                             
-                            {/* Line path */}
-                            <path d={gp.linePath} fill="none" stroke="#ea580c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                            {/* Glowing Line path */}
+                            <path d={gp.linePath} fill="none" stroke="url(#salesLineGrad)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter="url(#lineGlow)" />
                             
                             {/* Data points */}
                             {gp.points.map((p, idx) => (
                               <g key={idx}>
+                                <circle
+                                  cx={p.x}
+                                  cy={p.y}
+                                  r="9"
+                                  fill="rgba(234, 88, 12, 0.16)"
+                                  style={{ pointerEvents: "none" }}
+                                />
                                 <circle 
                                   cx={p.x} 
                                   cy={p.y} 
-                                  r="5" 
+                                  r="4.5" 
                                   fill="#ffffff" 
                                   stroke="#ea580c" 
-                                  strokeWidth="2" 
+                                  strokeWidth="2.5" 
                                   style={{ cursor: "pointer" }}
                                   onMouseEnter={() => setHoveredPoint(p)}
                                   onMouseLeave={() => setHoveredPoint(null)}
@@ -1288,7 +1390,7 @@ const AdminDashboard = () => {
                                 <circle 
                                   cx={p.x} 
                                   cy={p.y} 
-                                  r="12" 
+                                  r="14" 
                                   fill="transparent" 
                                   style={{ cursor: "pointer" }}
                                   onMouseEnter={() => setHoveredPoint(p)}
@@ -1305,33 +1407,33 @@ const AdminDashboard = () => {
                                   y={Math.max(10, hoveredPoint.y - 65)} 
                                   width="140" 
                                   height="50" 
-                                  rx="6" 
-                                  fill="#121319" 
+                                  rx="8" 
+                                  fill="rgba(14, 15, 22, 0.96)" 
                                   stroke="#ea580c" 
-                                  strokeWidth="1"
+                                  strokeWidth="1.2"
                                 />
                                 <text 
                                   x={Math.max(10, Math.min(gp.width - 150, hoveredPoint.x - 70)) + 12} 
                                   y={Math.max(10, hoveredPoint.y - 65) + 20} 
-                                  fill="#ffffff" 
+                                  fill="#e4e4e7" 
                                   fontSize="11" 
-                                  fontWeight="bold"
+                                  fontWeight="700"
                                 >
                                   {hoveredPoint.customer.length > 18 ? hoveredPoint.customer.substring(0, 16) + ".." : hoveredPoint.customer}
                                 </text>
                                 <text 
                                   x={Math.max(10, Math.min(gp.width - 150, hoveredPoint.x - 70)) + 12} 
-                                  y={Math.max(10, hoveredPoint.y - 65) + 38} 
-                                  fill="#ea580c" 
-                                  fontSize="12" 
-                                  fontWeight="bold"
+                                  y={Math.max(10, hoveredPoint.y - 65) + 39} 
+                                  fill="#fb923c" 
+                                  fontSize="13" 
+                                  fontWeight="800"
                                 >
-                                  ₹{hoveredPoint.amount}
+                                  ₹{Number(hoveredPoint.amount).toLocaleString('en-IN')}
                                 </text>
                               </g>
                             )}
                           </svg>
-                          <div className={styles.chartLegend}>Hover points for details</div>
+                          <div className={styles.chartLegend}>Hover any point to inspect order value</div>
                         </div>
                       );
                     })()
@@ -1344,8 +1446,13 @@ const AdminDashboard = () => {
                 {/* Recent Orders table */}
                 <div className={styles.activityCard}>
                   <div className={styles.activityHeader}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0 }}>Recent Orders</h3>
-                    <span onClick={() => setActiveTab("orders")} className={styles.manageLink}>Manage →</span>
+                    <div className={styles.cardHeaderLeft}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconAmber}`}>
+                        <i className="fa-solid fa-receipt"></i>
+                      </div>
+                      <h3 className={styles.chartTitle}>Recent Orders</h3>
+                    </div>
+                    <span onClick={() => setActiveTab("orders")} className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
                   </div>
                   {orderList.length === 0 ? (
                     <p className={styles.emptyText}>No orders placed yet</p>
@@ -1363,29 +1470,42 @@ const AdminDashboard = () => {
                         <tbody>
                           {orderList.slice(0, 5).map((order) => (
                             <tr key={order._id} className={styles.tableRow}>
-                              <td className={`${styles.tableCell} ${styles.whiteMono}`}>
-                                {order._id.substring(0, 8)}...
+                              <td className={`${styles.tableCell} ${styles.whiteMono} ${styles.nowrapCell}`}>
+                                #{order._id.substring(0, 8).toUpperCase()}
                               </td>
-                              <td className={styles.tableCell}>
+                              <td className={`${styles.tableCell} ${styles.nowrapCell}`}>
                                 {order.address.firstName} {order.address.lastName}
                               </td>
-                              <td className={`${styles.tableCell} ${styles.whiteNormal}`}>
-                                ₹{order.amount}
+                              <td className={`${styles.tableCell} ${styles.whiteNormal} ${styles.nowrapCell}`}>
+                                ₹{Number(order.amount).toLocaleString('en-IN')}
                               </td>
-                              <td className={styles.tableCell}>
+                              <td className={`${styles.tableCell} ${styles.nowrapCell}`}>
                                 <span 
                                   className={styles.statusBadge}
                                   style={{ 
                                     backgroundColor: 
-                                      order.status === "Delivered" ? "rgba(16, 185, 129, 0.15)" : 
-                                      order.status === "Order Placed" ? "rgba(245, 158, 11, 0.15)" : 
-                                      "rgba(59, 130, 246, 0.15)",
+                                      order.status === "Delivered" ? "rgba(16, 185, 129, 0.14)" : 
+                                      order.status === "Order Placed" ? "rgba(245, 158, 11, 0.14)" : 
+                                      "rgba(59, 130, 246, 0.14)",
                                     color: 
-                                      order.status === "Delivered" ? "#10b981" : 
-                                      order.status === "Order Placed" ? "#f59e0b" : 
-                                      "#3b82f6"
+                                      order.status === "Delivered" ? "#34d399" : 
+                                      order.status === "Order Placed" ? "#fbbf24" : 
+                                      "#60a5fa",
+                                    border:
+                                      order.status === "Delivered" ? "1px solid rgba(16, 185, 129, 0.3)" :
+                                      order.status === "Order Placed" ? "1px solid rgba(245, 158, 11, 0.3)" :
+                                      "1px solid rgba(59, 130, 246, 0.3)"
                                   }}
                                 >
+                                  <span
+                                    className={styles.badgeDot}
+                                    style={{
+                                      backgroundColor:
+                                        order.status === "Delivered" ? "#10b981" :
+                                        order.status === "Order Placed" ? "#f59e0b" :
+                                        "#3b82f6"
+                                    }}
+                                  ></span>
                                   {order.status}
                                 </span>
                               </td>
@@ -1400,8 +1520,13 @@ const AdminDashboard = () => {
                 {/* Recent Signups table */}
                 <div className={styles.activityCard}>
                   <div className={styles.activityHeader}>
-                    <h3 className={styles.chartTitle} style={{ margin: 0 }}>Recent Signups</h3>
-                    <span onClick={() => setActiveTab("users")} className={styles.manageLink}>Manage →</span>
+                    <div className={styles.cardHeaderLeft}>
+                      <div className={`${styles.miniIconBadge} ${styles.iconViolet}`}>
+                        <i className="fa-solid fa-user-plus"></i>
+                      </div>
+                      <h3 className={styles.chartTitle}>Recent Signups</h3>
+                    </div>
+                    <span onClick={() => setActiveTab("users")} className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
                   </div>
                   {usersList.length === 0 ? (
                     <p className={styles.emptyText}>No registered users yet</p>
@@ -1410,7 +1535,7 @@ const AdminDashboard = () => {
                       <table className={styles.table}>
                         <thead className={styles.tableHead}>
                           <tr>
-                            <th className={styles.tableCell}>Name</th>
+                            <th className={styles.tableCell}>Customer</th>
                             <th className={styles.tableCell}>Email</th>
                             <th className={styles.tableCell}>Role</th>
                           </tr>
@@ -1418,10 +1543,25 @@ const AdminDashboard = () => {
                         <tbody>
                           {usersList.slice(-5).reverse().map((user) => (
                             <tr key={user._id} className={styles.tableRow}>
-                              <td className={`${styles.tableCell} ${styles.whiteNormal}`}>{user.name}</td>
+                              <td className={`${styles.tableCell} ${styles.whiteNormal} ${styles.nowrapCell}`}>
+                                <div className={styles.userCellInline}>
+                                  <span className={styles.userAvatarSmall}>
+                                    {(user.name || "U").charAt(0).toUpperCase()}
+                                  </span>
+                                  <span>{user.name}</span>
+                                </div>
+                              </td>
                               <td className={styles.tableCell}>{user.email}</td>
-                              <td className={styles.tableCell}>
-                                <span className={styles.statusBadge} style={{ backgroundColor: "rgba(59, 130, 246, 0.15)", color: "#3b82f6" }}>
+                              <td className={`${styles.tableCell} ${styles.nowrapCell}`}>
+                                <span
+                                  className={styles.statusBadge}
+                                  style={{
+                                    backgroundColor: "rgba(59, 130, 246, 0.14)",
+                                    color: "#60a5fa",
+                                    border: "1px solid rgba(59, 130, 246, 0.3)"
+                                  }}
+                                >
+                                  <span className={styles.badgeDot} style={{ backgroundColor: "#3b82f6" }}></span>
                                   Customer
                                 </span>
                               </td>
