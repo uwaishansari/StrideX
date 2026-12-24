@@ -1188,7 +1188,25 @@ const AdminDashboard = () => {
               
               {/* Hero KPI Bento Grid */}
               <div className={styles.statsGrid}>
-                <div className={`${styles.statCard} ${styles.revenueCard}`}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("reports");
+                    fetchOrders();
+                    fetchProducts();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("reports");
+                      fetchOrders();
+                      fetchProducts();
+                    }
+                  }}
+                  title="Open Sales Reports"
+                  className={`${styles.statCard} ${styles.revenueCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.revenueGlow}></div>
                   <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>TOTAL REVENUE</span>
@@ -1206,24 +1224,68 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                   <div className={styles.revenueBottomStrip}>
-                    <div>
+                    <div
+                      className={styles.clickableMini}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveTab("reports");
+                        fetchOrders();
+                        fetchProducts();
+                      }}
+                    >
                       <span className={styles.miniLabel}>PAID</span>
                       <strong className={styles.miniVal}>{orderList.filter(o => o.payment === true).length}</strong>
                     </div>
                     <div className={styles.miniDivider}></div>
-                    <div>
+                    <div
+                      className={styles.clickableMini}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveTab("orders");
+                        setSelectedOrder(null);
+                        fetchOrders();
+                      }}
+                    >
                       <span className={styles.miniLabel}>DELIVERED</span>
                       <strong className={styles.miniVal}>{orderList.filter(o => o.status === "Delivered").length}</strong>
                     </div>
                     <div className={styles.miniDivider}></div>
-                    <div>
+                    <div
+                      className={styles.clickableMini}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveTab("orders");
+                        setSelectedOrder(null);
+                        fetchOrders();
+                      }}
+                    >
                       <span className={styles.miniLabel}>PENDING</span>
                       <strong className={styles.miniVal}>{orderList.filter(o => o.status !== "Delivered").length}</strong>
                     </div>
                   </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("catalog");
+                    setShowAddForm(false);
+                    fetchProducts();
+                    fetchBrands();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("catalog");
+                      setShowAddForm(false);
+                      fetchProducts();
+                      fetchBrands();
+                    }
+                  }}
+                  title="Open Product Catalog"
+                  className={`${styles.statCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>TOTAL PRODUCTS</span>
                     <div className={`${styles.statIconBox} ${styles.iconBlue}`}>
@@ -1231,10 +1293,29 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                   <h3 className={styles.statValue}>{totalProducts}</h3>
-                  <span className={styles.statSubtext}>Active catalog SKUs</span>
+                  <div className={styles.statFooterRow}>
+                    <span className={styles.statSubtext}>Active catalog SKUs</span>
+                    <span className={styles.cardArrowHint}><i className="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("users");
+                    fetchUsers();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("users");
+                      fetchUsers();
+                    }
+                  }}
+                  title="Open User Accounts"
+                  className={`${styles.statCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>TOTAL USERS</span>
                     <div className={`${styles.statIconBox} ${styles.iconViolet}`}>
@@ -1242,10 +1323,31 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                   <h3 className={styles.statValue}>{usersList.length}</h3>
-                  <span className={styles.statSubtext}>Registered customers</span>
+                  <div className={styles.statFooterRow}>
+                    <span className={styles.statSubtext}>Registered customers</span>
+                    <span className={styles.cardArrowHint}><i className="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("orders");
+                    setSelectedOrder(null);
+                    fetchOrders();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("orders");
+                      setSelectedOrder(null);
+                      fetchOrders();
+                    }
+                  }}
+                  title="Open Order Management"
+                  className={`${styles.statCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>TOTAL ORDERS</span>
                     <div className={`${styles.statIconBox} ${styles.iconAmber}`}>
@@ -1253,10 +1355,31 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                   <h3 className={styles.statValue}>{totalOrders}</h3>
-                  <span className={styles.statSubtext}>All-time purchases</span>
+                  <div className={styles.statFooterRow}>
+                    <span className={styles.statSubtext}>All-time purchases</span>
+                    <span className={styles.cardArrowHint}><i className="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
                 </div>
 
-                <div className={styles.statCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("reports");
+                    fetchOrders();
+                    fetchProducts();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("reports");
+                      fetchOrders();
+                      fetchProducts();
+                    }
+                  }}
+                  title="Open Sales Reports"
+                  className={`${styles.statCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.statTopRow}>
                     <span className={styles.statLabel}>AVG ORDER VALUE</span>
                     <div className={`${styles.statIconBox} ${styles.iconEmerald}`}>
@@ -1264,14 +1387,35 @@ const AdminDashboard = () => {
                     </div>
                   </div>
                   <h3 className={styles.statValue}>₹{averageOrderValue.toLocaleString('en-IN')}</h3>
-                  <span className={styles.statSubtext}>Per order average</span>
+                  <div className={styles.statFooterRow}>
+                    <span className={styles.statSubtext}>Per order average</span>
+                    <span className={styles.cardArrowHint}><i className="fa-solid fa-arrow-up-right-from-square"></i></span>
+                  </div>
                 </div>
               </div>
 
               {/* Charts Section */}
               <div className={styles.chartsGrid}>
                 {/* Monthly Sales Analytics bar chart */}
-                <div className={styles.chartCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("reports");
+                    fetchOrders();
+                    fetchProducts();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("reports");
+                      fetchOrders();
+                      fetchProducts();
+                    }
+                  }}
+                  title="Open Sales Reports"
+                  className={`${styles.chartCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.cardHeaderRow}>
                     <div className={styles.cardHeaderLeft}>
                       <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
@@ -1317,7 +1461,25 @@ const AdminDashboard = () => {
                 </div>
 
                 {/* Sales Graph Card */}
-                <div className={styles.chartCard}>
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => {
+                    setActiveTab("reports");
+                    fetchOrders();
+                    fetchProducts();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveTab("reports");
+                      fetchOrders();
+                      fetchProducts();
+                    }
+                  }}
+                  title="Open Sales Reports"
+                  className={`${styles.chartCard} ${styles.clickableCard}`}
+                >
                   <div className={styles.cardHeaderRow}>
                     <div className={styles.cardHeaderLeft}>
                       <div className={`${styles.miniIconBadge} ${styles.iconOrange}`}>
@@ -1445,14 +1607,32 @@ const AdminDashboard = () => {
               <div className={styles.dashboardActivityGrid}>
                 {/* Recent Orders table */}
                 <div className={styles.activityCard}>
-                  <div className={styles.activityHeader}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      setActiveTab("orders");
+                      setSelectedOrder(null);
+                      fetchOrders();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveTab("orders");
+                        setSelectedOrder(null);
+                        fetchOrders();
+                      }
+                    }}
+                    className={`${styles.activityHeader} ${styles.clickableHeader}`}
+                    title="Open Order Management"
+                  >
                     <div className={styles.cardHeaderLeft}>
                       <div className={`${styles.miniIconBadge} ${styles.iconAmber}`}>
                         <i className="fa-solid fa-receipt"></i>
                       </div>
                       <h3 className={styles.chartTitle}>Recent Orders</h3>
                     </div>
-                    <span onClick={() => setActiveTab("orders")} className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
+                    <span className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
                   </div>
                   {orderList.length === 0 ? (
                     <p className={styles.emptyText}>No orders placed yet</p>
@@ -1469,7 +1649,15 @@ const AdminDashboard = () => {
                         </thead>
                         <tbody>
                           {orderList.slice(0, 5).map((order) => (
-                            <tr key={order._id} className={styles.tableRow}>
+                            <tr
+                              key={order._id}
+                              onClick={() => {
+                                setActiveTab("orders");
+                                setSelectedOrder(order);
+                              }}
+                              title="View Order Details"
+                              className={`${styles.tableRow} ${styles.clickableRow}`}
+                            >
                               <td className={`${styles.tableCell} ${styles.whiteMono} ${styles.nowrapCell}`}>
                                 #{order._id.substring(0, 8).toUpperCase()}
                               </td>
@@ -1519,14 +1707,30 @@ const AdminDashboard = () => {
 
                 {/* Recent Signups table */}
                 <div className={styles.activityCard}>
-                  <div className={styles.activityHeader}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => {
+                      setActiveTab("users");
+                      fetchUsers();
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveTab("users");
+                        fetchUsers();
+                      }
+                    }}
+                    className={`${styles.activityHeader} ${styles.clickableHeader}`}
+                    title="Open User Accounts"
+                  >
                     <div className={styles.cardHeaderLeft}>
                       <div className={`${styles.miniIconBadge} ${styles.iconViolet}`}>
                         <i className="fa-solid fa-user-plus"></i>
                       </div>
                       <h3 className={styles.chartTitle}>Recent Signups</h3>
                     </div>
-                    <span onClick={() => setActiveTab("users")} className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
+                    <span className={styles.manageLink}>Manage <i className="fa-solid fa-arrow-right"></i></span>
                   </div>
                   {usersList.length === 0 ? (
                     <p className={styles.emptyText}>No registered users yet</p>
@@ -1542,7 +1746,15 @@ const AdminDashboard = () => {
                         </thead>
                         <tbody>
                           {usersList.slice(-5).reverse().map((user) => (
-                            <tr key={user._id} className={styles.tableRow}>
+                            <tr
+                              key={user._id}
+                              onClick={() => {
+                                setActiveTab("users");
+                                fetchUsers();
+                              }}
+                              title="Open User Accounts"
+                              className={`${styles.tableRow} ${styles.clickableRow}`}
+                            >
                               <td className={`${styles.tableCell} ${styles.whiteNormal} ${styles.nowrapCell}`}>
                                 <div className={styles.userCellInline}>
                                   <span className={styles.userAvatarSmall}>

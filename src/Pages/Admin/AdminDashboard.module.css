@@ -2061,3 +2061,74 @@
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(234, 88, 12, 0.45);
 }
+
+/* Interactive Command Center Cards & Rows */
+.clickableCard {
+  cursor: pointer;
+  outline: none;
+}
+
+.clickableCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 88, 12, 0.48);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 28px rgba(234, 88, 12, 0.14);
+}
+
+.clickableCard:focus-visible {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.35);
+}
+
+.clickableCard:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.statFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardArrowHint {
+  font-size: 0.7rem;
+  color: #52525b;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.clickableCard:hover .cardArrowHint {
+  color: #fb923c;
+  transform: translate(2px, -2px);
+}
+
+.clickableMini {
+  cursor: pointer;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.clickableMini:hover {
+  background-color: rgba(234, 88, 12, 0.14);
+}
+
+.clickableHeader {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 2px;
+  margin: -2px;
+  outline: none;
+}
+
+.clickableHeader:focus-visible {
+  box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.35);
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover {
+  background-color: rgba(234, 88, 12, 0.09) !important;
+}
