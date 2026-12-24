@@ -1060,7 +1060,7 @@ const AdminDashboard = () => {
                 : `${styles.tabBtn} ${styles.inactiveTabBtn}`
             }
           >
-            <i className="fa-solid fa-truck-ramp-box"></i> Order Management
+            <i className="fa-solid fa-truck-fast"></i> Order Management
           </button>
 
           <button

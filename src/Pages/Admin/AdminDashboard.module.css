@@ -314,6 +314,26 @@
   gap: 0.25rem;
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 2px 2px 0;
+}
+
+.sidebarButtons::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.sidebarButtons::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebarButtons::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.sidebarButtons::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 88, 12, 0.55);
 }
 
 .tabBtn {
@@ -371,7 +391,7 @@
 .inactiveTabBtn:hover {
   background-color: rgba(255, 255, 255, 0.045);
   color: #f4f4f5;
-  transform: translateX(2px);
+  padding-left: 1.1rem;
 }
 
 .inactiveTabBtn:hover i {
@@ -463,6 +483,7 @@
   .sidebarButtons {
     flex-direction: row;
     overflow-x: auto;
+    overflow-y: hidden;
     gap: 0.35rem;
     padding-bottom: 0.25rem;
     -webkit-overflow-scrolling: touch;
