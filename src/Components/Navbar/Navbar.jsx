@@ -7,6 +7,7 @@ import { ShopContext } from "../../Context/ShopContext";
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [dropdownDismissed, setDropdownDismissed] = useState(false);
   const profileRef = useRef(null);
   const navigate = useNavigate();
   const { getCartCount, token, userName, wishlist, logout } = useContext(ShopContext);
@@ -91,20 +92,45 @@ const Navbar = () => {
           {token ? (
             <div
               ref={profileRef}
-              className={`${styles.profileGroup} ${profileOpen ? styles.profileGroupOpen : ""}`}
-              onClick={() => setProfileOpen((prev) => !prev)}
+              className={`${styles.profileGroup} ${profileOpen ? styles.profileGroupOpen : ""} ${dropdownDismissed ? styles.dropdownDismissed : ""}`}
+              onClick={() => {
+                setDropdownDismissed(false);
+                setProfileOpen((prev) => !prev);
+              }}
+              onMouseLeave={() => setDropdownDismissed(false)}
             >
               <i className={`fa-regular fa-user ${styles.icon}`}></i>
               <span className={styles.profileName}>{userName || "User"}</span>
               <div className={styles.dropdownMenu} onClick={(e) => e.stopPropagation()}>
                 <p className={styles.dropdownHeader}>Hello, {userName || "User"}</p>
-                <p onClick={() => { setProfileOpen(false); navigate("/my-account"); }} className={styles.dropdownItem}>
+                <p
+                  onClick={() => {
+                    setProfileOpen(false);
+                    setDropdownDismissed(true);
+                    navigate("/my-account");
+                  }}
+                  className={styles.dropdownItem}
+                >
                   My Account
                 </p>
-                <p onClick={() => { setProfileOpen(false); navigate("/order"); }} className={styles.dropdownItem}>
+                <p
+                  onClick={() => {
+                    setProfileOpen(false);
+                    setDropdownDismissed(true);
+                    navigate("/order");
+                  }}
+                  className={styles.dropdownItem}
+                >
                   My Orders
                 </p>
-                <p onClick={() => { setProfileOpen(false); logout(); }} className={`${styles.dropdownItem} ${styles.dropdownLogout}`}>
+                <p
+                  onClick={() => {
+                    setProfileOpen(false);
+                    setDropdownDismissed(true);
+                    logout();
+                  }}
+                  className={`${styles.dropdownItem} ${styles.dropdownLogout}`}
+                >
                   Logout
                 </p>
               </div>

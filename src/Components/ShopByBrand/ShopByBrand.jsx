@@ -41,7 +41,7 @@ const ShopByBrand = () => {
                   className={styles.logo}
                 />
               </h2>
-              <p>Impossible is nothig</p>
+              <p>Impossible is nothing</p>
             </button>
 
             <button 

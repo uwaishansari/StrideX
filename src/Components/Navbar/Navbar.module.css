@@ -384,6 +384,13 @@
   transform: translateY(0);
 }
 
+.dropdownDismissed .dropdownMenu,
+.dropdownDismissed:hover .dropdownMenu {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
 .dropdownMenu {
   display: none;
   opacity: 0;

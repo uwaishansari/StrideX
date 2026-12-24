@@ -26,22 +26,24 @@ const MyAccount = () => {
     return localStorage.getItem("activeAccountTab") || "Dashboard";
   });
 
+  const getAddressStorageKey = (email) =>
+    email ? `addresses_${email.toLowerCase()}` : null;
+
+  const loadStoredAddresses = (email) => {
+    const key = getAddressStorageKey(email);
+    if (!key) return [];
+    try {
+      const saved = localStorage.getItem(key);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  };
+
   // Data States
   const [orders, setOrders] = useState([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
-  const [addresses, setAddresses] = useState([
-    {
-      id: 1,
-      fullName: "Test User",
-      phone: "9876543210",
-      street: "123 Premium Lane, Sector 4",
-      city: "New Delhi",
-      state: "Delhi",
-      zipCode: "110001",
-      country: "India",
-      isDefault: true
-    }
-  ]);
+  const [addresses, setAddresses] = useState(() => loadStoredAddresses(userEmail));
 
   // Form States
   const [profileName, setProfileName] = useState(userName || "");
@@ -73,7 +75,13 @@ const MyAccount = () => {
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     if (!token && !savedToken) {
-      toast.warning("Please sign in to access your account");
+      const justLoggedOut = sessionStorage.getItem("justLoggedOut") === "true";
+      sessionStorage.removeItem("justLoggedOut");
+      setOrders([]);
+      setAddresses([]);
+      if (!justLoggedOut) {
+        toast.warning("Please sign in to access your account");
+      }
       navigate("/login");
     }
   }, [token, navigate]);
@@ -94,6 +102,43 @@ const MyAccount = () => {
         // Sort orders newest first
         const sorted = data.orders.sort((a, b) => new Date(b.date) - new Date(a.date));
         setOrders(sorted);
+
+        // If user has no saved addresses yet, seed unique addresses from their real orders
+        const stored = loadStoredAddresses(userEmail);
+        if (stored.length === 0 && sorted.length > 0) {
+          const seen = new Set();
+          const derived = [];
+          sorted.forEach((ord) => {
+            if (!ord.address) return;
+            const fullName = `${ord.address.firstName || ""} ${ord.address.lastName || ""}`.trim();
+            const street = ord.address.street || "";
+            const city = ord.address.city || "";
+            const state = ord.address.state || "";
+            const zipCode = ord.address.zipcode || ord.address.zipCode || "";
+            const country = ord.address.country || "India";
+            const phone = ord.address.phone || "";
+            const sig = `${street}|${city}|${zipCode}`.toLowerCase();
+            if (street && !seen.has(sig)) {
+              seen.add(sig);
+              derived.push({
+                id: ord._id || Date.now() + derived.length,
+                fullName: fullName || userName || "Customer",
+                phone,
+                street,
+                city,
+                state,
+                zipCode,
+                country,
+                isDefault: derived.length === 0
+              });
+            }
+          });
+          if (derived.length > 0) {
+            setAddresses(derived);
+            const key = getAddressStorageKey(userEmail);
+            if (key) localStorage.setItem(key, JSON.stringify(derived));
+          }
+        }
       }
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -151,14 +196,19 @@ const MyAccount = () => {
     }
   };
 
-  // Address Handlers
+  // Address Handlers (persisted per user in localStorage)
+  const persistAddresses = (next) => {
+    setAddresses(next);
+    const key = getAddressStorageKey(userEmail);
+    if (key) localStorage.setItem(key, JSON.stringify(next));
+  };
+
   const handleAddressSubmit = (e) => {
     e.preventDefault();
     if (addressForm.id) {
       // Edit
-      setAddresses(prev =>
-        prev.map(addr => (addr.id === addressForm.id ? { ...addressForm } : addr))
-      );
+      const updated = addresses.map(addr => (addr.id === addressForm.id ? { ...addressForm } : addr));
+      persistAddresses(updated);
       toast.success("Address updated!");
     } else {
       // Create
@@ -167,21 +217,24 @@ const MyAccount = () => {
         id: Date.now(),
         isDefault: addresses.length === 0
       };
-      setAddresses(prev => [...prev, newAddr]);
+      persistAddresses([...addresses, newAddr]);
       toast.success("New address added!");
     }
     resetAddressForm();
   };
 
   const deleteAddress = (id) => {
-    setAddresses(prev => prev.filter(addr => addr.id !== id));
+    const updated = addresses.filter(addr => addr.id !== id);
+    if (updated.length > 0 && !updated.some(a => a.isDefault)) {
+      updated[0] = { ...updated[0], isDefault: true };
+    }
+    persistAddresses(updated);
     toast.info("Address removed");
   };
 
   const setAddressDefault = (id) => {
-    setAddresses(prev =>
-      prev.map(addr => ({ ...addr, isDefault: addr.id === id }))
-    );
+    const updated = addresses.map(addr => ({ ...addr, isDefault: addr.id === id }));
+    persistAddresses(updated);
     toast.success("Default address updated");
   };
 

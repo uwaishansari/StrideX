@@ -14,13 +14,21 @@ const ShopContextProvider = (props) => {
   const [adminToken, setAdminToken] = useState(() => sessionStorage.getItem("adminToken") || "");
   const [userName, setUserName] = useState(() => localStorage.getItem("userName") || "");
   const [userEmail, setUserEmail] = useState(() => localStorage.getItem("userEmail") || "");
-  const [wishlist, setWishlist] = useState(() => {
+  const getWishlistStorageKey = (email) =>
+    email ? `wishlist_${email.toLowerCase()}` : "wishlist_guest";
+
+  const loadWishlistForEmail = (email) => {
     try {
-      const saved = localStorage.getItem("wishlist");
+      const saved = localStorage.getItem(getWishlistStorageKey(email));
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
     }
+  };
+
+  const [wishlist, setWishlist] = useState(() => {
+    const savedEmail = localStorage.getItem("userEmail") || "";
+    return loadWishlistForEmail(savedEmail);
   });
   const [appliedCoupon, setAppliedCoupon] = useState(() => {
     try {
@@ -280,7 +288,7 @@ const ShopContextProvider = (props) => {
       toast.success("Added to Wishlist!");
     }
     setWishlist(updated);
-    localStorage.setItem("wishlist", JSON.stringify(updated));
+    localStorage.setItem(getWishlistStorageKey(userEmail), JSON.stringify(updated));
   };
 
   const logout = () => {
@@ -291,12 +299,13 @@ const ShopContextProvider = (props) => {
     setCartItems({});
     setWishlist([]);
     setAppliedCoupon(null);
+    sessionStorage.setItem("justLoggedOut", "true");
+    setTimeout(() => sessionStorage.removeItem("justLoggedOut"), 1500);
     localStorage.removeItem("token");
     localStorage.removeItem("adminToken");
     sessionStorage.removeItem("adminToken");
     localStorage.removeItem("userName");
     localStorage.removeItem("userEmail");
-    localStorage.removeItem("wishlist");
     localStorage.removeItem("appliedCoupon");
     toast.info("Logged Out Successfully");
   };
@@ -337,6 +346,7 @@ const ShopContextProvider = (props) => {
     setUserEmail,
     wishlist,
     setWishlist,
+    loadWishlistForEmail,
     toggleWishlist,
     getUserCart,
     logout,

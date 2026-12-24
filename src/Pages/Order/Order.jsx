@@ -1,4 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ShopContext } from "../../Context/ShopContext";
 import Title from "../../Components/Title/Title";
 import { toast } from "react-toastify";
@@ -6,6 +7,7 @@ import styles from "./Order.module.css";
 
 const Order = () => {
   const { backendUrl, token, currency } = useContext(ShopContext);
+  const navigate = useNavigate();
   const [orderData, setOrderData] = useState([]);
   const [activeTracker, setActiveTracker] = useState(null);
 
@@ -191,6 +193,15 @@ const Order = () => {
   };
 
   useEffect(() => {
+    if (!token) {
+      setOrderData([]);
+      setActiveTracker(null);
+      if (sessionStorage.getItem("justLoggedOut") === "true") {
+        sessionStorage.removeItem("justLoggedOut");
+        navigate("/login");
+      }
+      return;
+    }
     loadOrderData();
   }, [token]);
 

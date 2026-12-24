@@ -137,7 +137,7 @@ const Product = () => {
             <div className={styles.productImg}>
               {/* product imgs */}
               <div className={styles.MainImg}>
-                <img src={image} alt="" />
+                <img src={image} alt={productData.name} loading="eager" />
               </div>
 
               <div className={styles.subImg}>
@@ -146,7 +146,9 @@ const Product = () => {
                     onClick={() => setImage(item)}
                     src={item}
                     key={index}
-                    alt=""
+                    alt={`${productData.name} view ${index + 1}`}
+                    loading="eager"
+                    style={image === item ? { borderColor: "#ea580c" } : undefined}
                   />
                 ))}
               </div>

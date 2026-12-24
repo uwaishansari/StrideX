@@ -40,19 +40,19 @@ const Footer = () => {
 
             <ul>
               <li>
-                <Link to={"/product/Running"}>Running</Link>
+                <Link to={"/collection"} state={{ category: "Running" }}>Running</Link>
               </li>
 
               <li>
-                <Link to={"/product/Casual"}>Casual</Link>
+                <Link to={"/collection"} state={{ category: "Casual" }}>Casual</Link>
               </li>
 
               <li>
-                <Link to={"/product/Sports"}>Sports</Link>
+                <Link to={"/collection"} state={{ category: "Sports" }}>Sports</Link>
               </li>
 
               <li>
-                <Link to={"/product/Luxury"}>Luxury</Link>
+                <Link to={"/collection"} state={{ category: "Luxury" }}>Luxury</Link>
               </li>
             </ul>
           </div>

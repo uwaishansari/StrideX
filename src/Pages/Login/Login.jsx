@@ -7,8 +7,9 @@ import styles from "./Login.module.css";
 
 const Login = () => {
   const [currentState, setCurrentState] = useState("Login");
-  const { token, setToken, setAdminToken, setUserName, setUserEmail, backendUrl, getUserCart } = useContext(ShopContext);
+  const { token, setToken, setAdminToken, setUserName, setUserEmail, setWishlist, loadWishlistForEmail, backendUrl, getUserCart } = useContext(ShopContext);
   const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // If already logged in, redirect to home
   useEffect(() => {
@@ -26,8 +27,20 @@ const Login = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
 
+  const fetchWithTimeout = async (url, options, timeoutMs = 25000) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
   const onSubmitHandler = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     try {
       if (currentState === "Sign Up") {
         if (name.trim().length < 2) {
@@ -56,7 +69,7 @@ const Login = () => {
           return;
         }
 
-        const response = await fetch(`${backendUrl}/api/user/register`, {
+        const response = await fetchWithTimeout(`${backendUrl}/api/user/register`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -68,6 +81,7 @@ const Login = () => {
           setToken(data.token);
           setUserName(data.user.name);
           setUserEmail(data.user.email);
+          setWishlist(loadWishlistForEmail(data.user.email));
           localStorage.setItem("token", data.token);
           localStorage.setItem("userName", data.user.name);
           localStorage.setItem("userEmail", data.user.email);
@@ -78,7 +92,7 @@ const Login = () => {
         }
       } else {
         if (email.toLowerCase() === "admin@stridex.com") {
-          const response = await fetch(`${backendUrl}/api/user/admin`, {
+          const response = await fetchWithTimeout(`${backendUrl}/api/user/admin`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -99,7 +113,7 @@ const Login = () => {
           }
         }
 
-        const response = await fetch(`${backendUrl}/api/user/login`, {
+        const response = await fetchWithTimeout(`${backendUrl}/api/user/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -111,6 +125,7 @@ const Login = () => {
           setToken(data.token);
           setUserName(data.user.name);
           setUserEmail(data.user.email);
+          setWishlist(loadWishlistForEmail(data.user.email));
           localStorage.setItem("token", data.token);
           localStorage.setItem("userName", data.user.name);
           localStorage.setItem("userEmail", data.user.email);
@@ -123,7 +138,13 @@ const Login = () => {
       }
     } catch (error) {
       console.error("Auth Error:", error);
-      toast.error("Authentication failed. Check your connection.");
+      if (error.name === "AbortError") {
+        toast.error("Server is waking up. Please try again in a few seconds.");
+      } else {
+        toast.error("Authentication failed. Please check your connection and try again.");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -296,8 +317,14 @@ const Login = () => {
           </div>
 
           {/* Submit Button */}
-          <button type="submit" className={styles.submitBtn}>
-            {currentState === "Login" ? "SIGN IN" : "Register"}
+          <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
+            {isSubmitting
+              ? currentState === "Login"
+                ? "SIGNING IN..."
+                : "CREATING ACCOUNT..."
+              : currentState === "Login"
+                ? "SIGN IN"
+                : "Register"}
           </button>
 
           {/* Toggle Screen Links */}
