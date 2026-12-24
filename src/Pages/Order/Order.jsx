@@ -10,6 +10,38 @@ const Order = () => {
   const navigate = useNavigate();
   const [orderData, setOrderData] = useState([]);
   const [activeTracker, setActiveTracker] = useState(null);
+  const [cancelModalOrder, setCancelModalOrder] = useState(null);
+  const [isCancelling, setIsCancelling] = useState(false);
+
+  const canCancelOrder = (status) => status === "Order Placed" || status === "Packing";
+
+  const handleCancelOrder = async () => {
+    if (!cancelModalOrder || !token) return;
+    setIsCancelling(true);
+    try {
+      const response = await fetch(`${backendUrl}/api/order/cancel`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          token,
+        },
+        body: JSON.stringify({ orderId: cancelModalOrder.orderId }),
+      });
+      const data = await response.json();
+      if (data.success) {
+        toast.success(data.message || "Order cancelled successfully");
+        setCancelModalOrder(null);
+        await loadOrderData();
+      } else {
+        toast.error(data.message || "Failed to cancel order");
+      }
+    } catch (error) {
+      console.error("Cancel Order Error:", error);
+      toast.error("Failed to cancel order. Please try again.");
+    } finally {
+      setIsCancelling(false);
+    }
+  };
 
   const steps = ["Order Placed", "Packing", "Shipped", "Out for delivery", "Delivered"];
 
@@ -266,10 +298,28 @@ const Order = () => {
 
               <div className={styles.statusControls}>
                 <div className={styles.statusIndicator}>
-                  <span className={styles.statusDot}></span>
-                  <p className={styles.statusLabel}>{item.status}</p>
+                  <span
+                    className={`${styles.statusDot} ${
+                      item.status === "Cancelled" ? styles.statusDotCancelled : ""
+                    }`}
+                  ></span>
+                  <p
+                    className={`${styles.statusLabel} ${
+                      item.status === "Cancelled" ? styles.statusLabelCancelled : ""
+                    }`}
+                  >
+                    {item.status}
+                  </p>
                 </div>
                 <div className={styles.btnGroup}>
+                  {canCancelOrder(item.status) && (
+                    <button
+                      onClick={() => setCancelModalOrder(item)}
+                      className={styles.cancelCardBtn}
+                    >
+                      <i className="fa-solid fa-ban"></i> Cancel
+                    </button>
+                  )}
                   <button
                     onClick={() => handlePrintInvoice(item)}
                     className={styles.printCardBtn}
@@ -287,29 +337,42 @@ const Order = () => {
 
               {activeTracker === item.orderId && (
                 <div className={styles.trackerContainer}>
-                  <div className={styles.stepper}>
-                    {steps.map((step, idx) => {
-                      const activeIdx = getStepIndex(item.status);
-                      const isCompleted = idx <= activeIdx;
-                      const isCurrent = idx === activeIdx;
+                  {item.status === "Cancelled" ? (
+                    <div className={styles.cancelledBanner}>
+                      <i className="fa-solid fa-circle-xmark"></i>
+                      <div>
+                        <h4>Order Cancelled</h4>
+                        <p>
+                          This order has been cancelled.
+                          {item.payment ? " If payment was made online, your refund will be processed." : ""}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className={styles.stepper}>
+                      {steps.map((step, idx) => {
+                        const activeIdx = getStepIndex(item.status);
+                        const isCompleted = idx <= activeIdx;
+                        const isCurrent = idx === activeIdx;
 
-                      return (
-                        <div key={idx} className={`${styles.step} ${isCompleted ? styles.stepCompleted : ""} ${isCurrent ? styles.stepCurrent : ""}`}>
-                          <div className={styles.stepCircle}>
-                            {isCompleted ? (
-                              <i className="fa-solid fa-circle-check"></i>
-                            ) : (
-                              <span>{idx + 1}</span>
+                        return (
+                          <div key={idx} className={`${styles.step} ${isCompleted ? styles.stepCompleted : ""} ${isCurrent ? styles.stepCurrent : ""}`}>
+                            <div className={styles.stepCircle}>
+                              {isCompleted ? (
+                                <i className="fa-solid fa-circle-check"></i>
+                              ) : (
+                                <span>{idx + 1}</span>
+                              )}
+                            </div>
+                            <span className={styles.stepLabel}>{step}</span>
+                            {idx < steps.length - 1 && (
+                              <div className={`${styles.stepLine} ${idx < activeIdx ? styles.lineCompleted : ""}`} />
                             )}
                           </div>
-                          <span className={styles.stepLabel}>{step}</span>
-                          {idx < steps.length - 1 && (
-                            <div className={`${styles.stepLine} ${idx < activeIdx ? styles.lineCompleted : ""}`} />
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
+                        );
+                      })}
+                    </div>
+                  )}
                   
                   <div className={styles.trackerActions}>
                     <button 
@@ -323,6 +386,43 @@ const Order = () => {
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Cancel Order Confirmation Modal */}
+      {cancelModalOrder && (
+        <div
+          className={styles.modalOverlay}
+          onClick={() => !isCancelling && setCancelModalOrder(null)}
+        >
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalIcon}>
+              <i className="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 className={styles.modalTitle}>Cancel Order?</h3>
+            <p className={styles.modalText}>
+              Are you sure you want to cancel your order for{" "}
+              <strong>{cancelModalOrder.name}</strong>? This action cannot be undone.
+            </p>
+            <div className={styles.modalActions}>
+              <button
+                type="button"
+                className={styles.modalKeepBtn}
+                disabled={isCancelling}
+                onClick={() => setCancelModalOrder(null)}
+              >
+                Keep Order
+              </button>
+              <button
+                type="button"
+                className={styles.modalConfirmBtn}
+                disabled={isCancelling}
+                onClick={handleCancelOrder}
+              >
+                {isCancelling ? "Cancelling..." : "Yes, Cancel Order"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

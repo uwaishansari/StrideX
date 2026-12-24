@@ -80,10 +80,11 @@ const AdminDashboard = () => {
     window.scrollTo(0, 0);
   }, [activeTab, showAddForm, showCategoryForm, showBrandForm, selectedOrder]);
 
-  const totalRevenue = orderList.reduce((acc, order) => acc + order.amount, 0);
+  const activeOrders = orderList.filter((order) => order.status !== "Cancelled");
+  const totalRevenue = activeOrders.reduce((acc, order) => acc + order.amount, 0);
   const totalOrders = orderList.length;
   const totalProducts = productList.length;
-  const averageOrderValue = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
+  const averageOrderValue = activeOrders.length > 0 ? Math.round(totalRevenue / activeOrders.length) : 0;
 
   // Login handler
   const handleLogin = async (e) => {
@@ -1260,7 +1261,7 @@ const AdminDashboard = () => {
                       }}
                     >
                       <span className={styles.miniLabel}>PENDING</span>
-                      <strong className={styles.miniVal}>{orderList.filter(o => o.status !== "Delivered").length}</strong>
+                      <strong className={styles.miniVal}>{orderList.filter(o => o.status !== "Delivered" && o.status !== "Cancelled").length}</strong>
                     </div>
                   </div>
                 </div>
@@ -1673,14 +1674,17 @@ const AdminDashboard = () => {
                                   style={{ 
                                     backgroundColor: 
                                       order.status === "Delivered" ? "rgba(16, 185, 129, 0.14)" : 
+                                      order.status === "Cancelled" ? "rgba(239, 68, 68, 0.14)" : 
                                       order.status === "Order Placed" ? "rgba(245, 158, 11, 0.14)" : 
                                       "rgba(59, 130, 246, 0.14)",
                                     color: 
                                       order.status === "Delivered" ? "#34d399" : 
+                                      order.status === "Cancelled" ? "#f87171" : 
                                       order.status === "Order Placed" ? "#fbbf24" : 
                                       "#60a5fa",
                                     border:
                                       order.status === "Delivered" ? "1px solid rgba(16, 185, 129, 0.3)" :
+                                      order.status === "Cancelled" ? "1px solid rgba(239, 68, 68, 0.3)" :
                                       order.status === "Order Placed" ? "1px solid rgba(245, 158, 11, 0.3)" :
                                       "1px solid rgba(59, 130, 246, 0.3)"
                                   }}
@@ -1690,6 +1694,7 @@ const AdminDashboard = () => {
                                     style={{
                                       backgroundColor:
                                         order.status === "Delivered" ? "#10b981" :
+                                        order.status === "Cancelled" ? "#ef4444" :
                                         order.status === "Order Placed" ? "#f59e0b" :
                                         "#3b82f6"
                                     }}

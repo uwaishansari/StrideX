@@ -65,6 +65,39 @@ const MyAccount = () => {
 
   // Selected Order for Details Overlay
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  const [isCancellingOrder, setIsCancellingOrder] = useState(false);
+
+  const canCancelOrder = (status) => status === "Order Placed" || status === "Packing";
+
+  const handleCancelOrder = async (orderId) => {
+    if (!orderId || !token) return;
+    setIsCancellingOrder(true);
+    try {
+      const response = await fetch(`${backendUrl}/api/order/cancel`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          token,
+        },
+        body: JSON.stringify({ orderId }),
+      });
+      const data = await response.json();
+      if (data.success) {
+        toast.success(data.message || "Order cancelled successfully");
+        setConfirmCancel(false);
+        setSelectedOrder((prev) => (prev ? { ...prev, status: "Cancelled" } : null));
+        await fetchUserOrders();
+      } else {
+        toast.error(data.message || "Failed to cancel order");
+      }
+    } catch (error) {
+      console.error("Cancel Order Error:", error);
+      toast.error("Failed to cancel order. Please try again.");
+    } finally {
+      setIsCancellingOrder(false);
+    }
+  };
 
   // Sync Active Tab in localStorage
   useEffect(() => {
@@ -695,11 +728,11 @@ const MyAccount = () => {
 
       {/* DETAIL OVERLAY POPUP MODAL (RECEIPT / TRACKING DETAIL) */}
       {selectedOrder && (
-        <div className={styles.overlay} onClick={() => setSelectedOrder(null)}>
+        <div className={styles.overlay} onClick={() => { setSelectedOrder(null); setConfirmCancel(false); }}>
           <div className={styles.overlayCard} onClick={(e) => e.stopPropagation()}>
             <div className={styles.overlayHeader}>
               <h3>Order Receipt & Tracker</h3>
-              <button className={styles.closeBtn} onClick={() => setSelectedOrder(null)}>×</button>
+              <button className={styles.closeBtn} onClick={() => { setSelectedOrder(null); setConfirmCancel(false); }}>×</button>
             </div>
             
             <div className={styles.receiptContent}>
@@ -770,10 +803,27 @@ const MyAccount = () => {
             </div>
 
             <div className={styles.overlayFooter}>
+              {canCancelOrder(selectedOrder.status) && !confirmCancel && (
+                <button
+                  className={styles.cancelOrderBtn}
+                  onClick={() => setConfirmCancel(true)}
+                >
+                  <i className="fa-solid fa-ban"></i> Cancel Order
+                </button>
+              )}
+              {canCancelOrder(selectedOrder.status) && confirmCancel && (
+                <button
+                  className={styles.cancelOrderConfirmBtn}
+                  disabled={isCancellingOrder}
+                  onClick={() => handleCancelOrder(selectedOrder._id)}
+                >
+                  {isCancellingOrder ? "Cancelling..." : "Confirm Cancel?"}
+                </button>
+              )}
               <button className={styles.printBtn} onClick={() => window.print()}>
                 <i className="fa-solid fa-print"></i> Print Invoice
               </button>
-              <button className={styles.closeOverlayBtn} onClick={() => setSelectedOrder(null)}>
+              <button className={styles.closeOverlayBtn} onClick={() => { setSelectedOrder(null); setConfirmCancel(false); }}>
                 Close
               </button>
             </div>

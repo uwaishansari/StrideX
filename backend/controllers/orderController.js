@@ -90,3 +90,44 @@ export const updateStatus = async (req, res) => {
     res.json({ success: false, message: error.message });
   }
 };
+
+// @desc    Cancel user's own order (only before shipping)
+// @route   POST /api/order/cancel
+export const cancelOrder = async (req, res) => {
+  try {
+    const { userId, orderId } = req.body;
+
+    if (!orderId) {
+      return res.status(400).json({ success: false, message: "Order ID is required" });
+    }
+
+    const order = await Order.findById(orderId);
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+
+    if (String(order.userId) !== String(userId)) {
+      return res.status(403).json({ success: false, message: "Not authorized to cancel this order" });
+    }
+
+    if (order.status === "Cancelled") {
+      return res.json({ success: false, message: "Order is already cancelled" });
+    }
+
+    const cancellableStatuses = ["Order Placed", "Packing"];
+    if (!cancellableStatuses.includes(order.status)) {
+      return res.json({
+        success: false,
+        message: `Order cannot be cancelled once it is "${order.status}"`,
+      });
+    }
+
+    order.status = "Cancelled";
+    await order.save();
+
+    res.json({ success: true, message: "Order cancelled successfully", order });
+  } catch (error) {
+    console.error("Cancel Order Error:", error.message);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
