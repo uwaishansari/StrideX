@@ -317,8 +317,16 @@ const MyAccount = () => {
         {/* LEFT SIDEBAR: PROFILE & TABS */}
         <aside className={styles.sidebar}>
           <div className={styles.profileHeader}>
-            <h3 className={styles.sidebarName}>{userName || "User"}</h3>
-            <p className={styles.sidebarEmail}>{userEmail || "user@example.com"}</p>
+            <div className={styles.sidebarAvatarCircle}>
+              {(userName || "U").trim().charAt(0).toUpperCase()}
+            </div>
+            <div className={styles.sidebarProfileMeta}>
+              <h3 className={styles.sidebarName}>{userName || "User"}</h3>
+              <p className={styles.sidebarEmail}>{userEmail || "user@example.com"}</p>
+              <span className={styles.memberBadge}>
+                <span className={styles.memberBadgeDot}></span> Member
+              </span>
+            </div>
           </div>
           
           <ul className={styles.menu}>

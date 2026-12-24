@@ -18,12 +18,12 @@
 }
 
 .storySection {
-  background: #111217;
-  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(160deg, rgba(20, 22, 31, 0.94) 0%, rgba(11, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 24px 18px;
   margin-bottom: 44px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @media (min-width: 640px) {
@@ -79,13 +79,13 @@
 }
 
 .card {
-  background-color: #111217;
-  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(160deg, rgba(20, 22, 31, 0.94) 0%, rgba(11, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 32px 24px;
   text-align: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .card:hover {

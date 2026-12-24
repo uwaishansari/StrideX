@@ -17,24 +17,25 @@
 
 
 .policy {
-  background: #0d1014;
-  border: 1px solid #1d232b;
-  border-radius: 18px;
-  padding: 35px 25px;
+  background: linear-gradient(160deg, rgba(20, 22, 31, 0.94) 0%, rgba(11, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 36px 26px;
   text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  transition: all 0.35s ease;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
 .policy:hover {
   transform: translateY(-8px);
-  border-color: #ffffff;
-  box-shadow: 0 15px 40px rgba(180, 178, 178, 0.18);
+  border-color: rgba(234, 88, 12, 0.55);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(234, 88, 12, 0.14);
 }
 
 .policy img {

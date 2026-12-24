@@ -35,11 +35,11 @@
 }
 
 .infoCard {
-  background: #111217;
-  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(160deg, rgba(20, 22, 31, 0.94) 0%, rgba(11, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 24px 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @media (min-width: 640px) {
@@ -124,11 +124,11 @@
 
 .contactForm {
   width: 100%;
-  background: #111217;
-  border: 1.5px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(160deg, rgba(20, 22, 31, 0.94) 0%, rgba(11, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 24px 20px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -165,20 +165,22 @@
 
 .inputField,
 .textareaField {
-  background-color: #18191e;
-  border: 1.5px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
+  background: rgba(9, 10, 16, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
   padding: 12px 16px;
-  color: #ffffff;
+  color: #f8fafc;
   font-size: 14px;
   outline: none;
-  transition: all 0.25s ease;
+  transition: all 0.22s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .inputField:focus,
 .textareaField:focus {
   border-color: #ea580c;
-  background-color: #121318;
+  background-color: rgba(14, 15, 22, 0.98);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.18);
 }
 
 .textareaField {

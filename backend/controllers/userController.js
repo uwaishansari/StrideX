@@ -145,6 +145,43 @@ export const deleteUser = async (req, res) => {
   }
 };
 
+// @desc    Reset a user's password (Admin only — passwords remain bcrypt-hashed)
+// @route   POST /api/user/admin-reset-password
+export const adminResetPassword = async (req, res) => {
+  try {
+    const { userId, newPassword } = req.body;
+
+    if (!userId || !newPassword) {
+      return res.status(400).json({ success: false, message: "User ID and new password are required" });
+    }
+
+    if (typeof newPassword !== "string" || newPassword.length < 8) {
+      return res.status(400).json({ success: false, message: "New password must be at least 8 characters" });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    if (user.email === process.env.ADMIN_EMAIL) {
+      return res.status(403).json({ success: false, message: "Cannot reset Administrator password from user management" });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    await user.save();
+
+    res.json({
+      success: true,
+      message: `Password updated successfully for ${user.name}`,
+    });
+  } catch (error) {
+    console.error("Admin Reset Password Error:", error.message);
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // @desc    Update User Profile (authenticated)
 // @route   POST /api/user/update-profile
 export const updateUserProfile = async (req, res) => {

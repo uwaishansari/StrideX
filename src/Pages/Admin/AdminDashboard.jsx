@@ -78,6 +78,95 @@ const AdminDashboard = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Admin Reset User Password Modal State
+  const [resetPwdUser, setResetPwdUser] = useState(null);
+  const [newUserPassword, setNewUserPassword] = useState("");
+  const [confirmUserPassword, setConfirmUserPassword] = useState("");
+  const [showResetPwd, setShowResetPwd] = useState(false);
+  const [isResettingPwd, setIsResettingPwd] = useState(false);
+
+  const openResetPwdModal = (user) => {
+    setResetPwdUser(user);
+    setNewUserPassword("");
+    setConfirmUserPassword("");
+    setShowResetPwd(false);
+  };
+
+  const closeResetPwdModal = () => {
+    if (isResettingPwd) return;
+    setResetPwdUser(null);
+    setNewUserPassword("");
+    setConfirmUserPassword("");
+    setShowResetPwd(false);
+  };
+
+  const handleGenerateTempPassword = () => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    const symbols = "@#$!";
+    let generated = "";
+    for (let i = 0; i < 10; i++) {
+      generated += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    generated += symbols.charAt(Math.floor(Math.random() * symbols.length));
+    generated += Math.floor(Math.random() * 9);
+    setNewUserPassword(generated);
+    setConfirmUserPassword(generated);
+    setShowResetPwd(true);
+    toast.info("Strong password generated! Copy and share it securely with the user.");
+  };
+
+  const handleCopyTempPassword = async () => {
+    if (!newUserPassword) return;
+    try {
+      await navigator.clipboard.writeText(newUserPassword);
+      toast.success("Password copied to clipboard!");
+    } catch {
+      toast.error("Could not copy automatically. Please select and copy it manually.");
+    }
+  };
+
+  const handleAdminResetPassword = async (e) => {
+    e.preventDefault();
+    if (!resetPwdUser) return;
+    if (newUserPassword.length < 8) {
+      toast.error("Password must be at least 8 characters long!");
+      return;
+    }
+    if (newUserPassword !== confirmUserPassword) {
+      toast.error("Passwords do not match!");
+      return;
+    }
+    setIsResettingPwd(true);
+    try {
+      const response = await fetch(`${backendUrl}/api/user/admin-reset-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          token: adminToken,
+        },
+        body: JSON.stringify({
+          userId: resetPwdUser._id,
+          newPassword: newUserPassword,
+        }),
+      });
+      const data = await response.json();
+      if (data.success) {
+        toast.success(data.message || "User password updated successfully!");
+        setResetPwdUser(null);
+        setNewUserPassword("");
+        setConfirmUserPassword("");
+        setShowResetPwd(false);
+      } else {
+        toast.error(data.message || "Failed to update password");
+      }
+    } catch (error) {
+      console.error("Admin Reset Password Error:", error);
+      toast.error("Network error while updating password");
+    } finally {
+      setIsResettingPwd(false);
+    }
+  };
+
   // Add Product Form State
   const [name, setName] = useState("");
   const [brand, setBrand] = useState("");
@@ -2872,14 +2961,25 @@ const AdminDashboard = () => {
                                   Active Self
                                 </span>
                               ) : (
-                                <button
-                                  onClick={() => handleDeleteUser(user._id)}
-                                  className={styles.couponDeleteBtn}
-                                  title="Delete User"
-                                >
-                                  <i className="fa-solid fa-trash-can"></i>
-                                  Delete
-                                </button>
+                                <div className={styles.couponActionsWrap}>
+                                  <button
+                                    type="button"
+                                    onClick={() => openResetPwdModal(user)}
+                                    className={styles.resetPwdBtn}
+                                    title="Reset User Password"
+                                  >
+                                    <i className="fa-solid fa-key"></i>
+                                    Reset Password
+                                  </button>
+                                  <button
+                                    onClick={() => handleDeleteUser(user._id)}
+                                    className={styles.couponDeleteBtn}
+                                    title="Delete User"
+                                  >
+                                    <i className="fa-solid fa-trash-can"></i>
+                                    Delete
+                                  </button>
+                                </div>
                               )}
                             </td>
                           </tr>
@@ -3585,6 +3685,119 @@ const AdminDashboard = () => {
           )}
         </div>
       </div>
+
+      {/* Reset User Password Modal */}
+      {resetPwdUser && (
+        <div className={styles.modalOverlay} onClick={closeResetPwdModal}>
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <div className={styles.unifiedTitleGroup}>
+                <div className={`${styles.miniIconBadge} ${styles.iconAmber}`}>
+                  <i className="fa-solid fa-key"></i>
+                </div>
+                <div>
+                  <h3 className={styles.modalTitle}>Reset User Password</h3>
+                  <p className={styles.modalSubtitle}>
+                    {resetPwdUser.name} · {resetPwdUser.email}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className={styles.modalCloseBtn}
+                onClick={closeResetPwdModal}
+                aria-label="Close modal"
+              >
+                <i className="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div className={styles.securityNote}>
+              <i className="fa-solid fa-shield-halved"></i>
+              <span>
+                Passwords are securely encrypted using <strong>bcrypt</strong> and cannot be viewed in plain text. You can set a new password below.
+              </span>
+            </div>
+
+            <form onSubmit={handleAdminResetPassword} className={styles.addForm}>
+              <div className={styles.fieldWrapper}>
+                <label className={styles.label}>New Password (min 8 chars)</label>
+                <div className={styles.passwordFieldWrap}>
+                  <input
+                    required
+                    type={showResetPwd ? "text" : "password"}
+                    minLength={8}
+                    placeholder="Enter new password"
+                    value={newUserPassword}
+                    onChange={(e) => setNewUserPassword(e.target.value)}
+                    className={styles.inputField}
+                    style={{ paddingRight: "2.75rem" }}
+                  />
+                  <button
+                    type="button"
+                    className={styles.modalEyeBtn}
+                    onClick={() => setShowResetPwd((prev) => !prev)}
+                    aria-label={showResetPwd ? "Hide password" : "Show password"}
+                  >
+                    <i className={showResetPwd ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.fieldWrapper}>
+                <label className={styles.label}>Confirm New Password</label>
+                <input
+                  required
+                  type={showResetPwd ? "text" : "password"}
+                  minLength={8}
+                  placeholder="Re-enter new password"
+                  value={confirmUserPassword}
+                  onChange={(e) => setConfirmUserPassword(e.target.value)}
+                  className={styles.inputField}
+                />
+              </div>
+
+              <div className={styles.helperBtnRow}>
+                <button
+                  type="button"
+                  className={styles.helperBtn}
+                  onClick={handleGenerateTempPassword}
+                >
+                  <i className="fa-solid fa-wand-magic-sparkles"></i> Generate Strong Password
+                </button>
+                {newUserPassword && (
+                  <button
+                    type="button"
+                    className={styles.helperBtn}
+                    onClick={handleCopyTempPassword}
+                  >
+                    <i className="fa-regular fa-copy"></i> Copy
+                  </button>
+                )}
+              </div>
+
+              <div className={styles.formActionBar}>
+                <button
+                  type="submit"
+                  className={styles.couponFormSubmitBtn}
+                  disabled={isResettingPwd}
+                >
+                  <i className="fa-solid fa-floppy-disk"></i>
+                  {isResettingPwd ? "Updating..." : "Update Password"}
+                </button>
+                <button
+                  type="button"
+                  className={styles.couponFormCancelBtn}
+                  onClick={closeResetPwdModal}
+                  disabled={isResettingPwd}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -10,7 +10,8 @@ const Navbar = () => {
   const [dropdownDismissed, setDropdownDismissed] = useState(false);
   const profileRef = useRef(null);
   const navigate = useNavigate();
-  const { getCartCount, token, userName, wishlist, logout } = useContext(ShopContext);
+  const { getCartCount, token, userName, userEmail, wishlist, logout } = useContext(ShopContext);
+  const userInitial = (userName || "U").trim().charAt(0).toUpperCase();
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -36,8 +37,8 @@ const Navbar = () => {
         <div className={styles.logoWrapper}>
           <Link to={'/'}>
             <img
-              src={assets.logo}
-              alt="logo"
+              src={assets.bagRemoveLogo}
+              alt="StrideX Logo"
               className={styles.logo}
             />
           </Link>
@@ -99,40 +100,99 @@ const Navbar = () => {
               }}
               onMouseLeave={() => setDropdownDismissed(false)}
             >
-              <i className={`fa-regular fa-user ${styles.icon}`}></i>
+              <span className={styles.avatarTrigger} aria-hidden="true">
+                {userInitial}
+              </span>
               <span className={styles.profileName}>{userName || "User"}</span>
+              <i className={`fa-solid fa-chevron-down ${styles.profileChevron}`}></i>
               <div className={styles.dropdownMenu} onClick={(e) => e.stopPropagation()}>
-                <p className={styles.dropdownHeader}>Hello, {userName || "User"}</p>
-                <p
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setDropdownDismissed(true);
-                    navigate("/my-account");
-                  }}
-                  className={styles.dropdownItem}
-                >
-                  My Account
-                </p>
-                <p
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setDropdownDismissed(true);
-                    navigate("/order");
-                  }}
-                  className={styles.dropdownItem}
-                >
-                  My Orders
-                </p>
-                <p
-                  onClick={() => {
-                    setProfileOpen(false);
-                    setDropdownDismissed(true);
-                    logout();
-                  }}
-                  className={`${styles.dropdownItem} ${styles.dropdownLogout}`}
-                >
-                  Logout
-                </p>
+                <div className={styles.dropdownTopBeam} aria-hidden="true"></div>
+                <div className={styles.dropdownHeaderCard}>
+                  <span className={styles.dropdownAvatar}>{userInitial}</span>
+                  <div className={styles.dropdownUserMeta}>
+                    <p className={styles.dropdownHeader}>{userName || "User"}</p>
+                    <p className={styles.dropdownEmail}>{userEmail || "Member Account"}</p>
+                    <span className={styles.dropdownMemberPill}>
+                      <span className={styles.memberDot}></span> StrideX Member
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.dropdownBody}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setDropdownDismissed(true);
+                      localStorage.setItem("activeAccountTab", "Dashboard");
+                      navigate("/my-account");
+                    }}
+                    className={styles.dropdownItem}
+                  >
+                    <span className={styles.dropdownIconBox}>
+                      <i className="fa-solid fa-gauge-high"></i>
+                    </span>
+                    <span className={styles.dropdownItemText}>
+                      <strong>My Account</strong>
+                      <small>Dashboard, profile &amp; addresses</small>
+                    </span>
+                    <i className={`fa-solid fa-chevron-right ${styles.dropdownArrow}`}></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setDropdownDismissed(true);
+                      navigate("/order");
+                    }}
+                    className={styles.dropdownItem}
+                  >
+                    <span className={`${styles.dropdownIconBox} ${styles.iconAmber}`}>
+                      <i className="fa-solid fa-truck-fast"></i>
+                    </span>
+                    <span className={styles.dropdownItemText}>
+                      <strong>My Orders</strong>
+                      <small>Track shipments &amp; invoices</small>
+                    </span>
+                    <i className={`fa-solid fa-chevron-right ${styles.dropdownArrow}`}></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setDropdownDismissed(true);
+                      localStorage.setItem("activeAccountTab", "My Wishlist");
+                      navigate("/my-account");
+                    }}
+                    className={styles.dropdownItem}
+                  >
+                    <span className={`${styles.dropdownIconBox} ${styles.iconRose}`}>
+                      <i className="fa-solid fa-heart"></i>
+                    </span>
+                    <span className={styles.dropdownItemText}>
+                      <strong>My Wishlist</strong>
+                      <small>{wishlist ? wishlist.length : 0} saved sneaker{wishlist?.length === 1 ? "" : "s"}</small>
+                    </span>
+                    <span className={styles.dropdownCountPill}>{wishlist ? wishlist.length : 0}</span>
+                  </button>
+                </div>
+
+                <div className={styles.dropdownFooter}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      setDropdownDismissed(true);
+                      logout();
+                    }}
+                    className={styles.dropdownLogoutBtn}
+                  >
+                    <i className="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
@@ -193,8 +253,14 @@ const Navbar = () => {
 
           {token ? (
             <>
-              <p className={styles.mobileUserHeader}>Hello, {userName || "User"}</p>
-              <hr style={{ borderColor: "rgba(255,255,255,0.08)", width: "80%", margin: "4px 0" }} />
+              <div className={styles.mobileUserCard}>
+                <span className={styles.dropdownAvatar}>{userInitial}</span>
+                <div>
+                  <p className={styles.mobileUserHeader}>{userName || "User"}</p>
+                  {userEmail && <p className={styles.mobileUserEmail}>{userEmail}</p>}
+                </div>
+              </div>
+              <hr style={{ borderColor: "rgba(255,255,255,0.08)", width: "85%", margin: "2px 0" }} />
               <NavLink to="/my-account" className={navLinkClass} onClick={() => setMenuOpen(false)}>
                 MY ACCOUNT
               </NavLink>
@@ -202,7 +268,7 @@ const Navbar = () => {
                 MY ORDERS
               </NavLink>
               <button onClick={() => { logout(); setMenuOpen(false); }} className={styles.mobileSignIn}>
-                LOGOUT
+                SIGN OUT
               </button>
             </>
           ) : (
