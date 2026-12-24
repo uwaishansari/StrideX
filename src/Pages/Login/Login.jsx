@@ -303,63 +303,90 @@ const Login = () => {
               {isSignUp ? (
                 <>
                   <div className={`${styles.fieldGroup} ${styles.stagger1}`}>
-                    <label className={styles.label}>Full Name</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-regular fa-user ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-regular fa-user ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="signup-name"
                         onChange={(e) => setName(e.target.value)}
                         value={name}
                         type="text"
                         className={styles.input}
-                        placeholder="Your full name"
+                        placeholder=" "
+                        autoComplete="name"
                         required
                       />
+                      <label htmlFor="signup-name" className={styles.floatLabel}>
+                        Full Name
+                      </label>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                   </div>
 
                   <div className={`${styles.fieldGroup} ${styles.stagger2}`}>
-                    <label className={styles.label}>Email Address</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="signup-email"
                         onChange={(e) => setEmail(e.target.value)}
                         value={email}
                         type="email"
                         className={styles.input}
-                        placeholder="name@example.com"
+                        placeholder=" "
+                        autoComplete="email"
                         required
                       />
+                      <label htmlFor="signup-email" className={styles.floatLabel}>
+                        Email Address
+                      </label>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                   </div>
 
                   <div className={`${styles.fieldGroup} ${styles.stagger3}`}>
-                    <label className={styles.label}>Phone Number</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-solid fa-phone ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-solid fa-phone ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="signup-phone"
                         onChange={(e) => setPhone(e.target.value)}
                         value={phone}
                         type="tel"
                         className={styles.input}
-                        placeholder="10-digit mobile number"
+                        placeholder=" "
+                        autoComplete="tel"
                         required
                       />
+                      <label htmlFor="signup-phone" className={styles.floatLabel}>
+                        Phone Number
+                      </label>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                   </div>
 
                   <div className={`${styles.fieldGroup} ${styles.stagger4}`}>
-                    <label className={styles.label}>Password</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="signup-password"
                         onChange={(e) => setPassword(e.target.value)}
                         value={password}
                         type={showPassword ? "text" : "password"}
                         className={`${styles.input} ${styles.inputWithEye}`}
-                        placeholder="Min 8 characters"
+                        placeholder=" "
+                        autoComplete="new-password"
                         minLength={8}
                         required
                       />
+                      <label htmlFor="signup-password" className={styles.floatLabel}>
+                        Password (min 8 chars)
+                      </label>
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
@@ -368,6 +395,7 @@ const Login = () => {
                       >
                         <i className={showPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
                       </button>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                     {password && (
                       <div className={styles.strengthRow}>
@@ -383,18 +411,24 @@ const Login = () => {
                   </div>
 
                   <div className={`${styles.fieldGroup} ${styles.stagger5}`}>
-                    <label className={styles.label}>Confirm Password</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-solid fa-shield-halved ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-solid fa-shield-halved ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="signup-confirm-password"
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         value={confirmPassword}
                         type={showConfirmPassword ? "text" : "password"}
                         className={`${styles.input} ${styles.inputWithEye}`}
-                        placeholder="Re-enter password"
+                        placeholder=" "
+                        autoComplete="new-password"
                         minLength={8}
                         required
                       />
+                      <label htmlFor="signup-confirm-password" className={styles.floatLabel}>
+                        Confirm Password
+                      </label>
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -403,29 +437,63 @@ const Login = () => {
                       >
                         <i className={showConfirmPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
                       </button>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                   </div>
                 </>
               ) : (
                 <>
                   <div className={`${styles.fieldGroup} ${styles.stagger1}`}>
-                    <label className={styles.label}>Email Address</label>
                     <div className={styles.inputWrap}>
-                      <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-regular fa-envelope ${styles.inputIcon}`}></i>
+                      </span>
                       <input
+                        id="login-email"
                         onChange={(e) => setEmail(e.target.value)}
                         value={email}
                         type="email"
                         className={styles.input}
-                        placeholder="name@example.com"
+                        placeholder=" "
+                        autoComplete="email"
                         required
                       />
+                      <label htmlFor="login-email" className={styles.floatLabel}>
+                        Email Address
+                      </label>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
                     </div>
                   </div>
 
                   <div className={`${styles.fieldGroup} ${styles.stagger2}`}>
-                    <div className={styles.passRow}>
-                      <label className={styles.label}>Password</label>
+                    <div className={styles.inputWrap}>
+                      <span className={styles.iconCapsule} aria-hidden="true">
+                        <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
+                      </span>
+                      <input
+                        id="login-password"
+                        onChange={(e) => setPassword(e.target.value)}
+                        value={password}
+                        type={showLoginPassword ? "text" : "password"}
+                        className={`${styles.input} ${styles.inputWithEye}`}
+                        placeholder=" "
+                        autoComplete="current-password"
+                        required
+                      />
+                      <label htmlFor="login-password" className={styles.floatLabel}>
+                        Password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setShowLoginPassword(!showLoginPassword)}
+                        className={styles.eyeBtn}
+                        aria-label={showLoginPassword ? "Hide password" : "Show password"}
+                      >
+                        <i className={showLoginPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
+                      </button>
+                      <span className={styles.focusBeam} aria-hidden="true"></span>
+                    </div>
+                    <div className={styles.forgotRow}>
                       <button
                         type="button"
                         onClick={() =>
@@ -434,25 +502,6 @@ const Login = () => {
                         className={styles.forgot}
                       >
                         Forgot password?
-                      </button>
-                    </div>
-                    <div className={styles.inputWrap}>
-                      <i className={`fa-solid fa-lock ${styles.inputIcon}`}></i>
-                      <input
-                        onChange={(e) => setPassword(e.target.value)}
-                        value={password}
-                        type={showLoginPassword ? "text" : "password"}
-                        className={`${styles.input} ${styles.inputWithEye}`}
-                        placeholder="Enter password"
-                        required
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowLoginPassword(!showLoginPassword)}
-                        className={styles.eyeBtn}
-                        aria-label={showLoginPassword ? "Hide password" : "Show password"}
-                      >
-                        <i className={showLoginPassword ? "fa-solid fa-eye-slash" : "fa-solid fa-eye"}></i>
                       </button>
                     </div>
                   </div>

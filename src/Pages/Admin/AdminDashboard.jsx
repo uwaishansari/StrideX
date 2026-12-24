@@ -2,7 +2,33 @@ import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ShopContext } from "../../Context/ShopContext";
 import { toast } from "react-toastify";
+import { assets } from "../../assets/assets";
 import styles from "./AdminDashboard.module.css";
+
+const getCategoryMeta = (cat = "") => {
+  const c = cat.toLowerCase();
+  if (c.includes("run")) return { icon: "fa-person-running", color: "#38bdf8", bg: "rgba(56, 189, 248, 0.12)", border: "rgba(56, 189, 248, 0.3)" };
+  if (c.includes("casual")) return { icon: "fa-shoe-prints", color: "#c084fc", bg: "rgba(192, 132, 252, 0.12)", border: "rgba(192, 132, 252, 0.3)" };
+  if (c.includes("train")) return { icon: "fa-dumbbell", color: "#fbbf24", bg: "rgba(251, 191, 36, 0.12)", border: "rgba(251, 191, 36, 0.3)" };
+  if (c.includes("basket")) return { icon: "fa-basketball", color: "#fb923c", bg: "rgba(251, 146, 60, 0.12)", border: "rgba(251, 146, 60, 0.32)" };
+  if (c.includes("walk")) return { icon: "fa-person-walking", color: "#34d399", bg: "rgba(52, 211, 153, 0.12)", border: "rgba(52, 211, 153, 0.3)" };
+  if (c.includes("outdoor") || c.includes("trek")) return { icon: "fa-mountain", color: "#2dd4bf", bg: "rgba(45, 212, 191, 0.12)", border: "rgba(45, 212, 191, 0.3)" };
+  if (c.includes("sport")) return { icon: "fa-bolt", color: "#fb7185", bg: "rgba(251, 113, 133, 0.12)", border: "rgba(251, 113, 133, 0.3)" };
+  if (c.includes("skate")) return { icon: "fa-fire-flame-curved", color: "#f472b6", bg: "rgba(244, 114, 182, 0.12)", border: "rgba(244, 114, 182, 0.3)" };
+  return { icon: "fa-tag", color: "#cbd5e1", bg: "rgba(255, 255, 255, 0.06)", border: "rgba(255, 255, 255, 0.14)" };
+};
+
+const getBrandAccent = (brand = "") => {
+  const b = brand.toLowerCase();
+  if (b.includes("nike")) return { color: "#fb923c", bg: "rgba(249, 115, 22, 0.14)", border: "rgba(249, 115, 22, 0.36)" };
+  if (b.includes("adidas")) return { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.13)", border: "rgba(56, 189, 248, 0.34)" };
+  if (b.includes("puma")) return { color: "#facc15", bg: "rgba(250, 204, 21, 0.12)", border: "rgba(250, 204, 21, 0.32)" };
+  if (b.includes("jordan")) return { color: "#f87171", bg: "rgba(248, 113, 113, 0.13)", border: "rgba(248, 113, 113, 0.34)" };
+  if (b.includes("reebok")) return { color: "#a78bfa", bg: "rgba(167, 139, 250, 0.13)", border: "rgba(167, 139, 250, 0.34)" };
+  if (b.includes("new balance")) return { color: "#cbd5e1", bg: "rgba(203, 213, 225, 0.11)", border: "rgba(203, 213, 225, 0.28)" };
+  if (b.includes("asics")) return { color: "#2dd4bf", bg: "rgba(45, 212, 191, 0.13)", border: "rgba(45, 212, 191, 0.34)" };
+  return { color: "#fdba74", bg: "rgba(251, 146, 60, 0.1)", border: "rgba(251, 146, 60, 0.26)" };
+};
 
 const AdminDashboard = () => {
   const { backendUrl, adminToken, setAdminToken } = useContext(ShopContext);
@@ -968,9 +994,21 @@ const AdminDashboard = () => {
     <div className={styles.dashboardContainer}>
       {/* Sidebar */}
       <div className={styles.sidebar}>
-        <div className={styles.sidebarLogo}>
-          <span className={styles.logoIcon}>X</span>
-          <span className={styles.logoText}>STRIDEX</span>
+        <div
+          className={styles.sidebarLogo}
+          onClick={() => setActiveTab("dashboard")}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") setActiveTab("dashboard");
+          }}
+          title="Go to Command Center"
+        >
+          <img
+            src={assets.bagRemoveLogo}
+            alt="StrideX Logo"
+            className={styles.sidebarLogoImg}
+          />
           <span className={styles.logoAdminText}>Admin</span>
         </div>
         
@@ -1176,7 +1214,9 @@ const AdminDashboard = () => {
             <span className={styles.serverTimeLabel}>
               <span className={styles.liveDot}></span>
               <span className={styles.liveText}>LIVE</span>
-              <strong className={styles.serverTimeValue}>{serverTime.toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</strong>
+              <strong className={styles.serverTimeValue}>
+                {serverTime.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
+              </strong>
             </span>
           </div>
         </div>
@@ -2104,10 +2144,45 @@ const AdminDashboard = () => {
                                 {product.name}
                               </td>
                               <td className={styles.tableCell}>
-                                <span className={styles.brandChip}>{product.brand}</span>
+                                {(() => {
+                                  const b = getBrandAccent(product.brand);
+                                  return (
+                                    <span
+                                      className={styles.brandBadge}
+                                      style={{
+                                        color: b.color,
+                                        background: b.bg,
+                                        borderColor: b.border,
+                                      }}
+                                    >
+                                      <span
+                                        className={styles.brandInitial}
+                                        style={{ backgroundColor: b.color }}
+                                      >
+                                        {(product.brand || "S").charAt(0).toUpperCase()}
+                                      </span>
+                                      {product.brand}
+                                    </span>
+                                  );
+                                })()}
                               </td>
                               <td className={styles.tableCell}>
-                                <span className={styles.categoryChip}>{product.category}</span>
+                                {(() => {
+                                  const cat = getCategoryMeta(product.category);
+                                  return (
+                                    <span
+                                      className={styles.categoryBadge}
+                                      style={{
+                                        color: cat.color,
+                                        background: cat.bg,
+                                        borderColor: cat.border,
+                                      }}
+                                    >
+                                      <i className={`fa-solid ${cat.icon}`}></i>
+                                      {product.category}
+                                    </span>
+                                  );
+                                })()}
                               </td>
                               <td className={styles.tableCell}>
                                 <span className={`${styles.stockPill} ${product.stock < 5 ? styles.stockLow : styles.stockOk}`}>

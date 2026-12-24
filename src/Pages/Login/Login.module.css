@@ -472,7 +472,7 @@
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .fieldGroup {
@@ -499,100 +499,216 @@
   }
 }
 
-.label {
-  font-size: 0.67rem;
-  color: #cbd5e1;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-
+/* Signature Cyber-Glass Input Shell */
 .inputWrap {
   position: relative;
   display: flex;
   align-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(19, 21, 30, 0.92) 0%, rgba(9, 10, 15, 0.96) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+}
+
+.inputWrap:hover {
+  border-color: rgba(251, 146, 60, 0.42);
+  transform: translateY(-1px);
+}
+
+.inputWrap:focus-within {
+  border-color: #ea580c;
+  box-shadow:
+    0 0 0 3px rgba(234, 88, 12, 0.16),
+    0 10px 26px rgba(234, 88, 12, 0.18),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Vertical Leading Icon Capsule */
+.iconCapsule {
+  width: 44px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px 0 0 10px;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.inputWrap:focus-within .iconCapsule {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.24) 0%, rgba(234, 88, 12, 0.1) 100%);
+  border-right-color: rgba(234, 88, 12, 0.45);
 }
 
 .inputIcon {
-  position: absolute;
-  left: 14px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: #64748b;
-  pointer-events: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-  z-index: 2;
+  transition: color 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+}
+
+.inputWrap:hover .inputIcon {
+  color: #fdba74;
 }
 
 .inputWrap:focus-within .inputIcon {
   color: #fb923c;
-  transform: scale(1.08);
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.65));
 }
 
 .input {
   width: 100%;
-  padding: 12px 14px 12px 40px;
-  background: rgba(8, 9, 14, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 11px;
+  min-width: 0;
+  padding: 15px 14px 13px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0 11px 11px 0;
   outline: none;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: #f8fafc;
-  font-weight: 500;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  position: relative;
+  z-index: 2;
 }
 
 .inputWithEye {
-  padding-right: 42px;
+  padding-right: 46px;
 }
 
-.input::placeholder {
-  color: #52525b;
+/* Override Chrome bright autofill background */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f8fafc !important;
+  -webkit-box-shadow: 0 0 0 1000px #0f1119 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
-.input:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+/* Floating Cut-Out Notched Label */
+.floatLabel {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #64748b;
+  pointer-events: none;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: transparent;
+  letter-spacing: 0.02em;
+  z-index: 3;
+  transition:
+    top 0.24s cubic-bezier(0.34, 1.36, 0.64, 1),
+    left 0.24s cubic-bezier(0.34, 1.36, 0.64, 1),
+    transform 0.24s ease,
+    font-size 0.22s ease,
+    color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
-.input:focus {
-  border-color: #ea580c;
-  background: rgba(14, 15, 22, 0.98);
-  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.25);
+.floatLabel::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: #fb923c;
+  margin-right: 0;
+  vertical-align: middle;
+  transition: all 0.22s ease;
+}
+
+/* Float UP into top border notch when focused OR filled */
+.input:focus + .floatLabel,
+.input:not(:placeholder-shown) + .floatLabel {
+  top: -1px;
+  left: 48px;
+  transform: translateY(-50%);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fb923c;
+  background: #0d0e15;
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.35);
+}
+
+.input:focus + .floatLabel::before {
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  box-shadow: 0 0 8px #f97316;
+}
+
+.input:not(:focus):not(:placeholder-shown) + .floatLabel {
+  color: #cbd5e1;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Animated Center-Out Bottom Neon Energy Beam */
+.focusBeam {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1.5px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #ea580c, #fdba74, #ea580c, transparent);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.85);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.inputWrap:focus-within .focusBeam {
+  transform: scaleX(1);
 }
 
 .eyeBtn {
   position: absolute;
   right: 8px;
-  background: transparent;
-  border: none;
-  color: #64748b;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  z-index: 4;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .eyeBtn:hover {
-  color: #fb923c;
-  background: rgba(234, 88, 12, 0.12);
+  color: #fed7aa;
+  background: rgba(234, 88, 12, 0.2);
+  border-color: rgba(234, 88, 12, 0.5);
+  transform: scale(1.06);
 }
 
-.passRow {
+.forgotRow {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 2px;
 }
 
 .forgot {
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: #fb923c;
   font-weight: 700;
   cursor: pointer;
