@@ -28,13 +28,23 @@ const Hero = () => {
               className={styles.explore}
               onClick={() => navigate("/collection")}
             >
-              EXPLORE SHOES
+              <span className={styles.exploreShimmer} aria-hidden="true"></span>
+              <span className={styles.btnLabel}>EXPLORE SHOES</span>
+              <span className={styles.exploreIconWrap} aria-hidden="true">
+                <i className={`fa-solid fa-chevron-right ${styles.exploreIcon} ${styles.exploreIconFirst}`}></i>
+                <i className={`fa-solid fa-chevron-right ${styles.exploreIcon} ${styles.exploreIconSecond}`}></i>
+              </span>
             </button>
             <button
               className={styles.series}
               onClick={() => navigate("/collection", { state: { category: "Running" } })}
             >
-              RUNNING SERIES
+              <span className={styles.seriesBeam} aria-hidden="true"></span>
+              <span className={styles.seriesInner}>
+                <i className={`fa-solid fa-bolt ${styles.seriesIcon}`} aria-hidden="true"></i>
+                <span className={styles.btnLabel}>RUNNING SERIES</span>
+                <i className={`fa-solid fa-arrow-right ${styles.seriesArrow}`} aria-hidden="true"></i>
+              </span>
             </button>
           </div>
 

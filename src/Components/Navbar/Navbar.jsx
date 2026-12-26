@@ -197,7 +197,13 @@ const Navbar = () => {
             </div>
           ) : (
             <button onClick={() => navigate("/login")} className={styles.signInButton}>
-              SIGN IN
+              <span className={styles.signInBeam} aria-hidden="true"></span>
+              <span className={styles.signInInner}>
+                <span className={styles.signInLabel}>SIGN IN</span>
+                <span className={styles.signInIconWrap} aria-hidden="true">
+                  <i className={`fa-solid fa-arrow-right-to-bracket ${styles.signInIcon}`}></i>
+                </span>
+              </span>
             </button>
           )}
 
@@ -272,8 +278,14 @@ const Navbar = () => {
               </button>
             </>
           ) : (
-            <button onClick={() => { navigate("/login"); setMenuOpen(false); }} className={styles.mobileSignIn}>
-              SIGN IN
+            <button onClick={() => { navigate("/login"); setMenuOpen(false); }} className={styles.mobileSignInButton}>
+              <span className={styles.signInBeam} aria-hidden="true"></span>
+              <span className={`${styles.signInInner} ${styles.mobileSignInInner}`}>
+                <span className={styles.signInLabel}>SIGN IN</span>
+                <span className={styles.signInIconWrap} aria-hidden="true">
+                  <i className={`fa-solid fa-arrow-right-to-bracket ${styles.signInIcon}`}></i>
+                </span>
+              </span>
             </button>
           )}
         </ul>

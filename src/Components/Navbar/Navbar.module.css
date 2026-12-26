@@ -209,6 +209,28 @@
   box-shadow: 0 0 8px rgba(234, 88, 12, 0.4);
 }
 
+@keyframes signInBeamSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes signInGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.55),
+      0 0 14px rgba(234, 88, 12, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 4px 18px rgba(0, 0, 0, 0.6),
+      0 0 24px rgba(249, 115, 22, 0.42);
+  }
+}
+
 .signInButton {
   display: none;
   border: none;
@@ -218,26 +240,226 @@
 
 @media (min-width: 768px) {
   .signInButton {
-    display: flex;
-    height: 32px;
-    padding: 0 16px;
-    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 9999px;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 10px rgba(234, 88, 12, 0.3);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1.5px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+    animation: signInGlowPulse 3.2s ease-in-out infinite;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .signInButton:hover {
-    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-    box-shadow: 0 4px 16px rgba(234, 88, 12, 0.5);
     transform: translateY(-2px);
+    animation: none;
+    box-shadow:
+      0 10px 28px rgba(234, 88, 12, 0.52),
+      0 0 24px rgba(249, 115, 22, 0.38);
+  }
+
+  .signInButton:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 3px 12px rgba(234, 88, 12, 0.42);
+  }
+
+  .signInButton:focus-visible {
+    box-shadow:
+      0 0 0 3px rgba(249, 115, 22, 0.38),
+      0 8px 24px rgba(234, 88, 12, 0.5);
+  }
+}
+
+.signInBeam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 215deg,
+    rgba(234, 88, 12, 0.2) 260deg,
+    #ea580c 302deg,
+    #fb923c 334deg,
+    #fed7aa 352deg,
+    transparent 360deg
+  );
+  animation: signInBeamSpin 3.4s linear infinite;
+  pointer-events: none;
+}
+
+.signInButton:hover .signInBeam,
+.mobileSignInButton:hover .signInBeam {
+  animation-duration: 1.8s;
+}
+
+.signInInner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 33px;
+  padding: 0 4.5px 0 14px;
+  border-radius: 9999px;
+  background: linear-gradient(165deg, #171a24 0%, #0b0d13 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.signInInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 48%, #f97316 100%);
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.signInInner::after {
+  content: "";
+  position: absolute;
+  top: -45%;
+  left: -85%;
+  width: 52%;
+  height: 190%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.signInButton:hover .signInInner::before,
+.mobileSignInButton:hover .signInInner::before {
+  opacity: 1;
+}
+
+.signInButton:hover .signInInner::after,
+.mobileSignInButton:hover .signInInner::after {
+  left: 140%;
+}
+
+.signInLabel {
+  position: relative;
+  z-index: 2;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.signInButton:hover .signInLabel,
+.mobileSignInButton:hover .signInLabel {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.35);
+}
+
+.signInIconWrap {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 1px solid rgba(255, 237, 213, 0.35);
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signInIcon {
+  font-size: 10px;
+  color: #fff7ed;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signInButton:hover .signInIconWrap,
+.mobileSignInButton:hover .signInIconWrap {
+  background: rgba(11, 12, 17, 0.32);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transform: scale(1.06);
+}
+
+.signInButton:hover .signInIcon,
+.mobileSignInButton:hover .signInIcon {
+  transform: translateX(2px);
+}
+
+.mobileSignInButton {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5px;
+  border: none;
+  outline: none;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  animation: signInGlowPulse 3.2s ease-in-out infinite;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileSignInButton:hover {
+  transform: translateY(-1.5px);
+  animation: none;
+  box-shadow:
+    0 10px 26px rgba(234, 88, 12, 0.5),
+    0 0 22px rgba(249, 115, 22, 0.36);
+}
+
+.mobileSignInButton:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.mobileSignInInner {
+  height: 40px;
+  padding: 0 7px 0 20px;
+  gap: 10px;
+}
+
+.mobileSignInInner .signInLabel {
+  font-size: 12px;
+}
+
+.mobileSignInInner .signInIconWrap {
+  width: 26px;
+  height: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signInButton,
+  .mobileSignInButton,
+  .signInBeam {
+    animation: none;
   }
 }
 
@@ -310,27 +532,41 @@
 }
 
 .mobileSignIn {
-  height: 38px;
+  position: relative;
+  overflow: hidden;
+  height: 40px;
   padding: 0 24px;
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  background: rgba(239, 68, 68, 0.12);
   border-radius: 9999px;
-  color: #ffffff;
+  color: #fca5a5;
   font-size: 12px;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.32);
+  outline: none;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 0.06em;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
-  display: flex;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition:
+    background 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
 }
 
 .mobileSignIn:hover {
-  background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.45);
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #f87171;
+  color: #ffffff;
   transform: translateY(-1.5px);
+  box-shadow: 0 8px 22px rgba(239, 68, 68, 0.42);
+}
+
+.mobileSignIn:active {
+  transform: translateY(0) scale(0.95);
 }
 
 .profileGroup {

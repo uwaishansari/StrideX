@@ -18,7 +18,11 @@ const ProductItems = ({ id, image, name, price, brand, category }) => {
     <Link className={styles.container} to={`/product/${id}`}>
       <div className={styles.content}>
         <img className={styles.img} src={image[0]} alt="" />
-        <button className={styles.wishlistBtn} onClick={handleWishlistClick} title="Add to Wishlist">
+        <button
+          className={`${styles.wishlistBtn} ${isWishlisted ? styles.wishlistBtnLiked : ""}`}
+          onClick={handleWishlistClick}
+          title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+        >
           <i className={`${isWishlisted ? "fa-solid fa-heart" : "fa-regular fa-heart"} ${isWishlisted ? styles.liked : ""}`}></i>
         </button>
       </div>
